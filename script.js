@@ -304,37 +304,36 @@ document.addEventListener("DOMContentLoaded", () => {
         ship.style.transformOrigin = "center center";
     }
 });
-/* =========================================
-   BACKGROUND MUSIC SYSTEM
-========================================= */
+
+/* BACKGROUND MUSIC SYSTEM */
 
 const backgroundMusic = document.getElementById("background-music");
 const musicButton = document.getElementById("music-toggle");
 
 let musicPlaying = false;
 
-function toggleMusic() {
-    if (!backgroundMusic) return;
+async function toggleMusic() {
+    if (!backgroundMusic || !musicButton) {
+        alert("Audio atau tombol musik tidak ditemukan!");
+        return;
+    }
 
     if (!musicPlaying) {
-        backgroundMusic.volume = 0.45;
+        try {
+            backgroundMusic.volume = 0.5;
+            await backgroundMusic.play();
 
-        backgroundMusic.play().then(() => {
             musicPlaying = true;
+            musicButton.textContent = "🔇 MUSIC OFF";
 
-            if (musicButton) {
-                musicButton.textContent = "🎵 MUSIC ON";
-            }
-        }).catch(error => {
-            console.log("Music playback failed:", error);
-        });
+        } catch (error) {
+            console.error("Music error:", error);
+            alert("Musik gagal diputar. Coba periksa file audio!");
+        }
 
     } else {
         backgroundMusic.pause();
         musicPlaying = false;
-
-        if (musicButton) {
-            musicButton.textContent = "🔇 MUSIC OFF";
-        }
+        musicButton.textContent = "🎵 MUSIC ON";
     }
 }
