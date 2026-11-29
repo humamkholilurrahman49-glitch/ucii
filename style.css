@@ -1241,3 +1241,19 @@ button:active {
         animation: none !important;
     }
 }
+#music-toggle {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 9999;
+    padding: 10px 16px;
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: 30px;
+    background: rgba(30, 15, 55, .65);
+    color: white;
+    font-size: 12px;
+    letter-spacing: 1px;
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(255, 70, 190, .3);
+}
