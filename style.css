@@ -1,10 +1,17 @@
 
+/* =================================
+   THE SECRET VOYAGE OF UCII
+   FANTASY SAILOR EDITION
+================================= */
+
+/* RESET */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* BODY */
 body {
   min-height: 100vh;
   background: #071629;
@@ -13,26 +20,49 @@ body {
   overflow-x: hidden;
 }
 
+/* HERO SECTION */
 .hero {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 30px 20px;
+  padding: 40px 20px 100px;
+  overflow: hidden;
+
   background:
-    radial-gradient(ellipse at 50% 80%, #17496a, transparent 55%),
-    linear-gradient(180deg, #06101f, #0b2943 75%, #061629);
+    radial-gradient(
+      ellipse at 50% 80%,
+      #17496a,
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      #06101f,
+      #0b2943 75%,
+      #061629
+    );
 }
 
+/* CONTENT ABOVE WAVES */
+.hero > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* STARS */
 .stars {
   color: #e6c477;
+  font-size: 25px;
   letter-spacing: 12px;
   margin-bottom: 30px;
   animation: twinkle 2s infinite alternate;
 }
 
+/* MAIN TITLE */
 h1 {
   font-size: clamp(32px, 8vw, 64px);
   line-height: 1.2;
@@ -40,79 +70,69 @@ h1 {
   text-shadow: 0 0 25px #c69a4c66;
 }
 
+/* SUBTITLE */
 .subtitle {
   margin-top: 20px;
   font-size: 15px;
   letter-spacing: 4px;
+  line-height: 1.8;
   color: #c5d5df;
 }
 
+/* FANTASY SHIP */
 .ship {
   width: min(88vw, 520px);
   max-height: 360px;
   object-fit: contain;
   margin: 25px 0;
   animation: sail 3s ease-in-out infinite;
+  filter: drop-shadow(0 15px 20px #0005);
 }
 
+/* BUTTON */
 button {
-  padding: 15px 32px;
-  border: 1px solid #d7b66c;
-  border-radius: 30px;
+  padding: 20px 32px;
+  border: 1px solid #e3c477;
+  border-radius: 40px;
   background: #c29a50;
   color: #071629;
   font-size: 15px;
   font-weight: bold;
   letter-spacing: 2px;
   cursor: pointer;
+  transition: .3s ease;
+}
+
+button:hover {
+  background: #e2bd70;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #c29a5055;
 }
 
 button:active {
   transform: scale(.96);
 }
 
+/* WELCOME MESSAGE */
 #welcome {
   display: none;
   margin-top: 30px;
   line-height: 1.8;
   max-width: 500px;
+  font-size: clamp(18px, 5vw, 28px);
+  color: #f8edcf;
 }
 
-@keyframes sail {
-  0%, 100% {
-    transform: translateY(0) rotate(-2deg);
-  }
-  50% {
-    transform: translateY(-15px) rotate(2deg);
-  }
-}
-
-@keyframes twinkle {
-  from { opacity: .5; }
-  to { opacity: 1; }
-}
-
-/* CINEMATIC OCEAN WAVES */
-
-.hero {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.hero > * {
-  position: relative;
-  z-index: 1;
-}
-
+/* OCEAN WAVES */
 .hero::before,
 .hero::after {
   content: "";
   position: absolute;
   left: -25%;
   width: 150%;
-  pointer-events: none;
   border-radius: 50% 50% 0 0 / 35% 45% 0 0;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .hero::before {
@@ -123,7 +143,7 @@ button:active {
     #1d5775,
     #0b304d
   );
-  opacity: 0.8;
+  opacity: .8;
   animation: oceanWave 7s ease-in-out infinite alternate;
 }
 
@@ -135,16 +155,72 @@ button:active {
     #34718a,
     #102e49
   );
-  opacity: 0.55;
+  opacity: .55;
   animation: oceanWave 10s ease-in-out infinite alternate-reverse;
 }
 
+/* SHIP ANIMATION */
+@keyframes sail {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}
+
+/* WAVE ANIMATION */
 @keyframes oceanWave {
   0% {
     transform: translateX(-4%) rotate(0deg);
   }
+
   100% {
     transform: translateX(4%) rotate(2deg);
   }
+}
+
+/* TWINKLING STARS */
+@keyframes twinkle {
+  from {
+    opacity: .5;
   }
-  
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 480px) {
+  .hero {
+    padding: 35px 18px 100px;
+  }
+
+  .ship {
+    width: 90vw;
+    max-height: 330px;
+  }
+
+  button {
+    width: min(100%, 420px);
+    padding: 18px 15px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
