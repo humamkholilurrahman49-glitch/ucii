@@ -1,175 +1,249 @@
 
 /* =========================================
    THE SECRET VOYAGE OF UCII
-   JAVASCRIPT - COMPLETE 12 SCENES
+   MAIN VOYAGE CONTROLLER
 ========================================= */
 
-// SCENE NAVIGATION
-
 let currentScene = 1;
-
-function showScene(sceneNumber) {
-  const scenes = document.querySelectorAll(".scene");
-
-  scenes.forEach(scene => {
-    scene.classList.remove("active");
-  });
-
-  const targetScene = document.getElementById("scene-" + sceneNumber);
-
-  if (targetScene) {
-    targetScene.classList.add("active");
-    currentScene = sceneNumber;
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  }
-}
-
-// START VOYAGE
-
-function startVoyage() {
-  showScene(2);
-}
-
-// NEXT SCENE
-
-function nextScene(sceneNumber) {
-  if (sceneNumber >= 1 && sceneNumber <= 12) {
-    showScene(sceneNumber);
-  }
-}
-
-// PASSWORD GATE
-
-function checkPassword() {
-  const input = document.getElementById("passwordInput");
-  const error = document.getElementById("passwordError");
-
-  const password = input.value.trim().toLowerCase();
-
-  if (password === "ucii") {
-    error.style.display = "none";
-    input.value = "";
-
-    showScene(3);
-  } else {
-    error.style.display = "block";
-    input.value = "";
-    input.focus();
-  }
-}
-
-// ENTER KEY FOR PASSWORD
-
-document.addEventListener("DOMContentLoaded", function() {
-  const passwordInput = document.getElementById("passwordInput");
-
-  if (passwordInput) {
-    passwordInput.addEventListener("keydown", function(event) {
-      if (event.key === "Enter") {
-        checkPassword();
-      }
-    });
-  }
-});
-
-// PEARL LAGOON GAME
-
-let pearlLocation = Math.floor(Math.random() * 3) + 1;
+let pearlAnswer = Math.floor(Math.random() * 3) + 1;
 let pearlFound = false;
 
-function findPearl(shellNumber) {
-  const result = document.getElementById("pearlResult");
-  const shells = document.querySelectorAll(".shell");
+const totalScenes = 12;
 
-  if (pearlFound) {
-    result.textContent =
-      "You already found the hidden treasure!";
+const world = document.getElementById("voyage-world");
+const ship = document.getElementById("voyage-ship");
+const shipStage = document.getElementById("ship-stage");
 
-    return;
-  }
+/* =========================================
+   TIME OF DAY
+========================================= */
 
-  if (shellNumber === pearlLocation) {
-    result.textContent =
-      "✨ AMAZING! You found the magical pearl! ✨";
+function getTimeOfDay(sceneNumber) {
+    if (sceneNumber <= 3) {
+        return "time-morning";
+    }
 
-    shells[shellNumber - 1].textContent = "💎";
+    if (sceneNumber <= 6) {
+        return "time-noon";
+    }
 
-    pearlFound = true;
-  } else {
-    result.textContent =
-      "Not this shell, traveler. Try another one!";
+    if (sceneNumber <= 9) {
+        return "time-sunset";
+    }
 
-    shells[shellNumber - 1].textContent = "🐚";
-
-    shells[shellNumber - 1].style.opacity = "0.5";
-    shells[shellNumber - 1].disabled = true;
-  }
+    return "time-night";
 }
 
-// RESET PEARL GAME
+function updateTime(sceneNumber) {
+    const timeClass = getTimeOfDay(sceneNumber);
 
-function resetPearlGame() {
-  pearlLocation = Math.floor(Math.random() * 3) + 1;
-  pearlFound = false;
+    world.classList.remove(
+        "time-morning",
+        "time-noon",
+        "time-sunset",
+        "time-night"
+    );
 
-  const result = document.getElementById("pearlResult");
-  const shells = document.querySelectorAll(".shell");
-
-  result.textContent =
-    "The treasure is waiting to be discovered...";
-
-  shells.forEach(shell => {
-    shell.textContent = "🐚";
-    shell.style.opacity = "1";
-    shell.disabled = false;
-  });
+    world.classList.add(timeClass);
 }
 
-// MESSAGE IN A BOTTLE
+/* =========================================
+   UPDATE PROGRESS
+========================================= */
 
-function openLetter() {
-  const letter = document.getElementById("letterContent");
+function updateProgress(sceneNumber) {
+    const counter = document.getElementById("scene-counter");
+    const progress = document.getElementById("progress-fill");
 
-  if (letter.style.display === "block") {
-    letter.style.display = "none";
-  } else {
-    letter.style.display = "block";
+    counter.textContent =
+        String(sceneNumber).padStart(2, "0") +
+        " / " +
+        String(totalScenes).padStart(2, "0");
 
-    letter.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
+    progress.style.width =
+        (sceneNumber / totalScenes * 100) + "%";
+}
+
+/* =========================================
+   SHIP MOVEMENT
+========================================= */
+
+function sailToNextScene(callback) {
+    if (!shipStage) {
+        callback();
+        return;
+    }
+
+    shipStage.classList.add("ship-sailing");
+
+    setTimeout(() => {
+        callback();
+
+        shipStage.classList.remove("ship-sailing");
+    }, 1100);
+}
+
+/* =========================================
+   SCENE NAVIGATION
+========================================= */
+
+function showScene(sceneNumber) {
+    if (sceneNumber < 1 || sceneNumber > totalScenes) {
+        return;
+    }
+
+    currentScene = sceneNumber;
+
+    document.querySelectorAll(".scene").forEach(scene => {
+        scene.classList.remove("active");
     });
-  }
+
+    const nextSceneElement =
+        document.getElementById("scene-" + sceneNumber);
+
+    if (nextSceneElement) {
+        nextSceneElement.classList.add("active");
+    }
+
+    updateTime(sceneNumber);
+    updateProgress(sceneNumber);
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
 
-// RESTART VOYAGE
-
-function restartVoyage() {
-  resetPearlGame();
-
-  const letter = document.getElementById("letterContent");
-
-  if (letter) {
-    letter.style.display = "none";
-  }
-
-  const error = document.getElementById("passwordError");
-
-  if (error) {
-    error.style.display = "none";
-  }
-
-  showScene(1);
+function startVoyage() {
+    sailToNextScene(() => {
+        showScene(2);
+    });
 }
 
-// INITIALIZE
+function nextScene(sceneNumber) {
+    sailToNextScene(() => {
+        showScene(sceneNumber);
+    });
+}
 
-document.addEventListener("DOMContentLoaded", function() {
-  showScene(1);
+/* =========================================
+   SECRET PASSWORD
+========================================= */
+
+function checkPassword() {
+    const passwordInput =
+        document.getElementById("passwordInput");
+
+    const passwordError =
+        document.getElementById("passwordError");
+
+    const password =
+        passwordInput.value.trim().toLowerCase();
+
+    if (password === "ucii") {
+        passwordError.textContent = "";
+
+        sailToNextScene(() => {
+            showScene(3);
+        });
+
+    } else {
+        passwordError.textContent =
+            "That is not the right password. Try again!";
+
+        passwordInput.value = "";
+        passwordInput.focus();
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const passwordInput =
+        document.getElementById("passwordInput");
+
+    if (passwordInput) {
+        passwordInput.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+    }
+
+    showScene(1);
 });
 
+/* =========================================
+   PEARL LAGOON GAME
+========================================= */
 
+function findPearl(choice) {
+    if (pearlFound) {
+        return;
+    }
+
+    const shells = document.querySelectorAll(".shell");
+    const message = document.getElementById("pearlMessage");
+
+    if (choice === pearlAnswer) {
+        pearlFound = true;
+
+        message.textContent =
+            "You found the hidden pearl! ✨";
+
+        shells[choice - 1].textContent = "✦";
+
+        shells.forEach(shell => {
+            shell.disabled = true;
+        });
+
+    } else {
+        message.textContent =
+            "Not this shell! Try another one.";
+
+        shells[choice - 1].textContent = "×";
+        shells[choice - 1].disabled = true;
+    }
+}
+
+function resetPearlGame() {
+    pearlAnswer = Math.floor(Math.random() * 3) + 1;
+    pearlFound = false;
+
+    const shells = document.querySelectorAll(".shell");
+    const message = document.getElementById("pearlMessage");
+
+    shells.forEach(shell => {
+        shell.textContent = "♡";
+        shell.disabled = false;
+    });
+
+    message.textContent =
+        "Choose one mysterious shell!";
+}
+
+/* =========================================
+   MESSAGE IN A BOTTLE
+========================================= */
+
+function openLetter() {
+    const letter =
+        document.getElementById("secretLetter");
+
+    letter.classList.toggle("show");
+}
+
+/* =========================================
+   RESTART VOYAGE
+========================================= */
+
+function restartVoyage() {
+    resetPearlGame();
+
+    document.getElementById("passwordInput").value = "";
+    document.getElementById("passwordError").textContent = "";
+
+    document.getElementById("secretLetter").classList.remove("show");
+
+    sailToNextScene(() => {
+        showScene(1);
+    });
+}
