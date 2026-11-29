@@ -684,3 +684,5 @@ async function toggleMusic() {
             await backgroundMusic.play();
             musicPlaying = true;
             musicButton.textContent = "MUSIC: ON";
+// Langsung jalankan fungsi tanpa menunggu DOMContentLoaded
+startLoading();
