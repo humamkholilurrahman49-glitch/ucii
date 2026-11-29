@@ -941,3 +941,26 @@ body {
         scroll-behavior: auto !important;
     }
 }
+
+/* =========================================
+   SHIP SAILING TRANSITION
+========================================= */
+
+.ship-stage {
+    transition: transform 1.1s ease-in-out;
+}
+
+.ship-stage.ship-sailing {
+    transform: translateX(110vw) translateY(-25px);
+}
+
+.ship-stage.ship-sailing .voyage-ship {
+    animation-play-state: paused;
+    transform: rotate(-5deg);
+}
+
+/* Smooth scene transition */
+
+.scene.active {
+    animation: sceneAppear 1.2s ease both;
+}
