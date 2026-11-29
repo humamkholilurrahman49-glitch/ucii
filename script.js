@@ -14,51 +14,51 @@ const musicButton = document.getElementById("music-toggle");
 
 
 // =========================================
-// 1. LOADING SCREEN
+// 1. LOADING SCREEN (VERSI ANTI-STUCK)
 // =========================================
 
 function startLoading() {
     const loadingScreen = document.getElementById("loading-screen");
     const progress = document.getElementById("loading-progress");
     const percent = document.getElementById("loading-percent");
+    const startButton = document.getElementById("start-button");
+    const smallHint = document.querySelector(".small-hint");
 
-    if (!loadingScreen || !progress || !percent) return;
+    if (!loadingScreen) return;
 
     let value = 0;
+    
+    // Perhitungan waktu otomatis selesai dalam waktu sekitar 2 detik
+    const intervalTime = 20; 
+    const increment = 1;
 
     const loadingInterval = setInterval(() => {
-        value += Math.floor(Math.random() * 4) + 1;
+        value += increment;
 
         if (value >= 100) {
             value = 100;
             clearInterval(loadingInterval);
 
-            progress.style.width = "100%";
-            percent.textContent = "100%";
+            if (progress) progress.style.width = "100%";
+            if (percent) percent.textContent = "100%";
 
             setTimeout(() => {
                 loadingScreen.classList.add("finished");
 
                 setTimeout(() => {
-                    const startButton = document.getElementById("start-button");
                     if (startButton) startButton.classList.remove("hidden");
-                    
-                    const smallHint = document.querySelector(".small-hint");
-                    if (smallHint) {
-                        smallHint.textContent = "Semua sudah siap. Saatnya berlayar!";
-                    }
-                }, 900);
+                    if (smallHint) smallHint.textContent = "Semua sudah siap. Saatnya berlayar!";
+                }, 500);
 
-            }, 700);
+            }, 400);
 
         } else {
-            progress.style.width = value + "%";
-            percent.textContent = value + "%";
+            if (progress) progress.style.width = value + "%";
+            if (percent) percent.textContent = value + "%";
         }
 
-    }, 45);
-}
-
+    }, intervalTime);
+       }
 
 // =========================================
 // 2. TIME OF DAY
