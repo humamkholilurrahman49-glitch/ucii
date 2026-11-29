@@ -1021,3 +1021,15 @@ button {
         scroll-behavior: auto !important;
     }
 }
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    50% { transform: translateX(7px); }
+    75% { transform: translateX(-4px); }
+}
+
+.game-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
