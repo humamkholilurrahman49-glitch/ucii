@@ -1,1 +1,125 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE SECRET VOYAGE OF UCII</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #071629;
+      color: #f8edcf;
+      font-family: Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px 20px;
+      background:
+        radial-gradient(ellipse at 50% 80%, #17496a, transparent 55%),
+        linear-gradient(180deg, #06101f, #0b2943 75%, #061629);
+    }
+
+    .stars {
+      color: #e6c477;
+      letter-spacing: 12px;
+      margin-bottom: 30px;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    h1 {
+      font-size: clamp(32px, 8vw, 64px);
+      line-height: 1.2;
+      color: #f0d18a;
+      text-shadow: 0 0 25px #c69a4c66;
+    }
+
+    .subtitle {
+      margin-top: 20px;
+      font-size: 15px;
+      letter-spacing: 4px;
+      color: #c5d5df;
+    }
+
+    .ship {
+      font-size: 90px;
+      margin: 35px 0;
+      animation: sail 3s ease-in-out infinite;
+    }
+
+    button {
+      padding: 15px 32px;
+      border: 1px solid #d7b66c;
+      border-radius: 30px;
+      background: #c29a50;
+      color: #071629;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(.96);
+    }
+
+    @keyframes sail {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-15px) rotate(2deg); }
+    }
+
+    @keyframes twinkle {
+      from { opacity: .5; }
+      to { opacity: 1; }
+    }
+
+    #welcome {
+      display: none;
+      margin-top: 30px;
+      line-height: 1.8;
+      max-width: 500px;
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <div class="stars">✦ ✧ ✦</div>
+
+    <h1>THE SECRET<br>VOYAGE OF UCII</h1>
+
+    <p class="subtitle">A JOURNEY MADE JUST FOR YOU</p>
+
+    <div class="ship">⛵</div>
+
+    <button onclick="startVoyage()">
+      BEGIN THE VOYAGE
+    </button>
+
+    <p id="welcome">
+      Welcome aboard, Ucii.<br>
+      A special journey is waiting for you.<br>
+      Are you ready to discover it?
+    </p>
+  </main>
+
+  <script>
+    function startVoyage() {
+      document.getElementById("welcome").style.display = "block";
+    }
+  </script>
+</body>
+</html>
+
