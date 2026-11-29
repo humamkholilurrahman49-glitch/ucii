@@ -1,651 +1,883 @@
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#11152f">
-
-    <title>THE SECRET VOYAGE OF UCII</title>
-
-    <!-- GOOGLE FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<!-- =================================
-     LOADING SCREEN
-================================= -->
-
-<div id="loading-screen">
-    <div class="loading-content">
-        <p class="loading-label">A SPECIAL JOURNEY BEGINS</p>
-
-        <h1 class="loading-title">
-            THE SECRET<br>
-            <span>VOYAGE OF UCII</span>
-        </h1>
-
-        <div class="loading-ship">⛵</div>
-
-        <p class="loading-text">Menyiapkan kapal dan petualangan...</p>
-
-        <div class="loading-track">
-            <div id="loading-progress"></div>
-        </div>
-
-        <p id="loading-percent">0%</p>
-    </div>
-</div>
-
-
-<!-- =================================
-     MAIN WORLD
-================================= -->
-
-<div id="voyage-world" class="time-morning">
-
-    <div class="sky"></div>
-    <div class="sun"></div>
-    <div class="moon"></div>
-    <div class="stars"></div>
-
-    <div class="cloud cloud-one"></div>
-    <div class="cloud cloud-two"></div>
-    <div class="cloud cloud-three"></div>
-
-    <div class="ocean">
-        <div class="wave wave-one"></div>
-        <div class="wave wave-two"></div>
-        <div class="wave wave-three"></div>
-    </div>
-
-    <!-- KAPAL UTAMA -->
-
-    <div class="ship-stage" id="ship-stage">
-        <img
-            src="assets/images/0afbf867-79dd-4cbe-b620-b4103ed8edb8.png"
-            alt="Fantasy Sailor Ship"
-            class="voyage-ship"
-        >
-    </div>
-
-</div>
-
-
-<!-- =================================
-     MUSIC
-================================= -->
-
-<audio
-    id="background-music"
-    src="assets/music/background.mp3"
-    loop
-    preload="auto">
-</audio>
-
-<button id="music-toggle" onclick="toggleMusic()">
-    MUSIC ON
-</button>
-
-
-<!-- =================================
-     GAME INTERFACE
-================================= -->
-
-<main id="voyage-container">
-
-
-<!-- SCENE 1 : LOADING HARBOR -->
-
-<section class="scene active" id="scene-1">
-
-    <div class="scene-content">
-
-        <p class="scene-label">CHAPTER 01 · THE BEGINNING</p>
-
-        <h1 class="main-title">
-            The Voyage<br>
-            <span>Begins Here</span>
-        </h1>
-
-        <p class="scene-description">
-            Sebuah perjalanan rahasia akan segera dimulai.
-            Kapal sudah siap, Kapten. Tinggal menunggu
-            waktu yang tepat untuk berlayar.
-        </p>
-
-        <div class="scene-action">
-            <p class="small-hint">Kapal sedang bersiap...</p>
-
-            <button
-                class="game-button hidden"
-                id="start-button"
-                onclick="startVoyage()">
-                MULAI PETUALANGAN
-            </button>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- SCENE 2 : SECRET GATE -->
-
-<section class="scene" id="scene-2">
-
-    <div class="scene-content">
-
-        <p class="scene-label">CHAPTER 02 · SECRET GATE</p>
-
-        <h2 class="scene-title">Gerbang Rahasia</h2>
-
-        <p class="scene-description">
-            Sebelum memasuki lautan rahasia,
-            Kapten harus membuktikan bahwa ia
-            mengetahui kata sandinya.
-        </p>
-
-        <div class="password-area">
-
-            <input
-                type="password"
-                id="passwordInput"
-                placeholder="Masukkan password..."
-                autocomplete="off"
-            >
-
-            <button
-                class="game-button"
-                onclick="checkPassword()">
-                BUKA GERBANG
-            </button>
-
-            <p id="passwordError" class="game-feedback"></p>
-
-        </div>
-
-        <button
-            class="next-button hidden"
-            id="next-2"
-            onclick="nextScene(3)">
-            LANJUTKAN →
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- SCENE 3 : BOARDING HARBOR -->
-
-<section class="scene" id="scene-3">
-
-    <div class="scene-content">
-
-        <p class="scene-label">CHAPTER 03 · BOARDING HARBOR</p>
-
-        <h2 class="scene-title">Tiket Perjalanan</h2>
-
-        <p class="scene-description">
-            Sebelum berlayar, ambil tiket perjalananmu
-            terlebih dahulu.
-        </p>
-
-        <div class="boarding-ticket" id="boarding-ticket">
-
-            <p class="ticket-small">ROYAL VOYAGE PASS</p>
-
-            <h2>UCII</h2>
-
-            <div class="ticket-line"></div>
-
-            <div class="ticket-details">
-                <span>DESTINATION</span>
-                <strong>THE SECRET ISLAND</strong>
-
-                <span>PASSENGER</span>
-                <strong>THE SPECIAL ONE</strong>
-            </div>
-
-            <p class="ticket-stamp">ADMIT ONE</p>
-
-        </div>
-
-        <button
-            class="game-button"
-            id="ticket-button"
-            onclick="revealTicket()">
-            AMBIL TIKET
-        </button>
-
-        <button
-            class="next-button hidden"
-            id="next-3"
-            onclick="nextScene(4)">
-            NAIK KAPAL →
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- SCENE 4 : OPEN OCEAN -->
-
-<section class="scene" id="scene-4">
-
-    <div class="scene-content">
-
-        <p class="scene-label">CHAPTER 04 · OPEN OCEAN</p>
-
-        <h2 class="scene-title">Lautan Terbuka</h2>
-
-        <p class="scene-description">
-            Kapal mulai meninggalkan pelabuhan.
-            Tapi sebelum perjalanan dimulai,
-            kita perlu mengaktifkan lonceng kapal.
-        </p>
-
-        <div class="interactive-object">
-            <div class="game-object" id="ship-bell">🔔</div>
-            <p>Sentuh lonceng kapal!</p>
-        </div>
-
-        <button
-            class="game-button"
-            id="bell-button"
-            onclick="ringBell()">
-            BUNYIKAN LONCENG
-        </button>
-
-        <p id="bell-feedback" class="game-feedback"></p>
-
-        <button
-            class="next-button hidden"
-            id="next-4"
-            onclick="nextScene(5)">
-            LANJUTKAN →
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- SCENE 5 : MEMORY ISLAND -->
-<!-- TANPA FOTO, DIGANTI EKSPLORASI -->
-
-<section class="scene" id="scene-5">
-
-    <div class="scene-content">
-
-        <p class="scene-label">CHAPTER 05 · MYSTERY ISLAND</p>
-
-        <h2 class="scene-title">Pulau Misterius</h2>
-
-        <p class="scene-description">
-            Sebuah pulau muncul di tengah lautan.
-            Coba temukan tiga benda bercahaya
-            yang tersembunyi di pulau ini.
-        </p>
-
-        <div class="exploration-area">
-
-            <button class="explore-item" onclick="findObject(1)">
-                ✨
-            </button>
-
-            <button class="explore-item" onclick="findObject(2)">
-                🌟
-            </button>
-
-            <button class="explore-item" onclick="findObject(3)">
-                💎
-            </button>
-
-        </div>
-
-        <p id="explore-counter">Benda ditemukan: 0/3</p>
-        <p id="explore-feedback" class="game-feedback"></p>
-
-        <button
-            class="next-button hidden"
-            id="next-5"
-            onclick="nextScene(6)">
-            LANJUTKAN →
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- SCENE 6 : PEARL LAGOON -->
-
-<section class="scene" id="scene-6">
-
-    <div class="scene-content">
-
-        <p class="scene-label">CHAPTER 06 · PEARL LAGOON</p>
-
-        <h2 class="scene-title">Laguna Mutiara</h2>
-
-        <p class="scene-description">
-            Konon, satu dari tiga mutiara ini
-            menyimpan energi untuk melanjutkan
-            perjalanan. Temukan mutiara yang tepat!
-        </p>
-
-        <div class="pearl-options">
-
-            <button class="pearl-option" onclick="findPearl(1)">
-                <span>🫧</span>
-            </button>
-
-            <button class="pearl-option" onclick="findPearl(2)">
-                <span>🫧</span>
-            </button>
-
-            <button class="pearl-option" onclick="findPearl(3)">
-                <span>🫧</span>
-            </button>
-
-        </div>
-
-        <p id="pearl-result" class="game-feedback"></p>
-
-        <button
-            class="next-button hidden"
-            id="next-6"
-            onclick="nextScene(7)">
-            LANJUTKAN →
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- SCENE 7 : SUNSET PASSAGE -->
-
-<section class="scene" id="scene-7">
-
-    <div class="scene-content">
-
-        <p class="scene-label">CHAPTER 07 · SUNSET PASSAGE</p>
-
-        <h2 class="scene-title">Jalur Senja</h2>
-
-        <p class="scene-description">
-            Matahari mulai tenggelam.
-            Aktifkan lentera kapal agar perjalanan
-            tetap aman melewati jalur senja.
-        </p>
-
-        <div class="interactive-object">
-            <div id="voyage-lantern" class="game-object">🏮</div>
-        </div>
-
-        <button
-            class="game-button"
-            id="lantern-button"
-            onclick="activateLantern()">
-            NYALAKAN LENTERA
-        </button>
-
-        <p id="lantern-feedback" class="game-feedback"></p>
-
-        <button
-            class="next-button hidden"
-            id="next-7"
-            onclick="nextScene(8)">
-            LANJUTKAN →
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- SCENE 8 : STARRY SEA -->
-
-<section class="scene" id="scene-8">
-
-    <div class="scene-content">
-
-        <p class="scene-label">CHAPTER 08 · STARRY SEA</p>
-
-        <h2 class="scene-title">Lautan Bintang</h2>
-
-        <p class="scene-description">
-            Bintang-bintang membentuk sebuah pola.
-            Pilih susunan yang sama dengan petunjuk!
-        </p>
-
-        <div class="star-hint">
-            <span>⭐</span>
-            <span>🌙</span>
-            <span>⭐</span>
-        </div>
-
-        <div class="star-options">
-
-            <button onclick="chooseStar(1)">
-                ⭐ ⭐ 🌙
-            </button>
-
-            <button onclick="chooseStar(2)">
-                ⭐ 🌙 ⭐
-            </button>
-
-            <button onclick="chooseStar(3)">
-                🌙 ⭐ ⭐
-            </button>
-
-        </div>
-
-        <p id="star-feedback" class="game-feedback"></p>
-
-        <button
-            class="next-button hidden"
-            id="next-8"
-            onclick="nextScene(9)">
-            LANJUTKAN →
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- SCENE 9 : MESSAGE BAY -->
-<!-- TANPA PESAN PANJANG, BERUPA TEKA-TEKI BOTOL -->
-
-<section class="scene" id="scene-9">
-
-    <div class="scene-content">
-
-        <p class="scene-label">CHAPTER 09 · MYSTERY BOTTLE</p>
-
-        <h2 class="scene-title">Botol Misterius</h2>
-
-        <p class="scene-description">
-            Tiga botol ditemukan mengapung di laut.
-            Salah satunya berisi petunjuk menuju
-            pulau rahasia. Pilih botol yang tepat!
-        </p>
-
-        <div class="bottle-options">
-
-            <button onclick="chooseBottle(1)">🍾</button>
-            <button onclick="chooseBottle(2)">🍾</button>
-            <button onclick="chooseBottle(3)">🍾</button>
-
-        </div>
-
-        <p id="bottle-feedback" class="game-feedback"></p>
-
-        <button
-            class="next-button hidden"
-            id="next-9"
-            onclick="nextScene(10)">
-            LANJUTKAN →
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- SCENE 10 : UCII'S SECRET ISLAND -->
-
-<section class="scene" id="scene-10">
-
-    <div class="scene-content">
-
-        <p class="scene-label">CHAPTER 10 · SECRET ISLAND</p>
-
-        <h2 class="scene-title">Pulau Rahasia</h2>
-
-        <p class="scene-description">
-            Akhirnya, pulau yang dicari mulai terlihat.
-            Tapi gerbang terakhir masih terkunci.
-            Temukan kunci yang tersembunyi!
-        </p>
-
-        <div class="hidden-key-area">
-
-            <button onclick="findSecretKey(1)">🌴</button>
-            <button onclick="findSecretKey(2)">🌺</button>
-            <button onclick="findSecretKey(3)">🗝️</button>
-            <button onclick="findSecretKey(4)">🐚</button>
-
-        </div>
-
-        <p id="key-feedback" class="game-feedback"></p>
-
-        <button
-            class="next-button hidden"
-            id="next-10"
-            onclick="nextScene(11)">
-            BUKA GERBANG →
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- SCENE 11 : FINAL TREASURE -->
-
-<section class="scene" id="scene-11">
-
-    <div class="scene-content">
-
-        <p class="scene-label">CHAPTER 11 · FINAL TREASURE</p>
-
-        <h2 class="scene-title">Harta Karun Terakhir</h2>
-
-        <p class="scene-description">
-            Peti harta karun sudah ditemukan.
-            Untuk membukanya, kumpulkan tiga
-            permata yang tersebar di sekitarnya!
-        </p>
-
-        <div class="treasure-gems">
-
-            <button onclick="collectGem(1)">💎</button>
-            <button onclick="collectGem(2)">💎</button>
-            <button onclick="collectGem(3)">💎</button>
-
-        </div>
-
-        <div class="treasure-chest" id="treasure-chest">
-            🎁
-        </div>
-
-        <p id="gem-counter">Permata: 0/3</p>
-        <p id="treasure-feedback" class="game-feedback"></p>
-
-        <button
-            class="next-button hidden"
-            id="next-11"
-            onclick="nextScene(12)">
-            BUKA HARTA KARUN →
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- SCENE 12 : LAST HORIZON -->
-
-<section class="scene" id="scene-12">
-
-    <div class="scene-content">
-
-        <p class="scene-label">CHAPTER 12 · THE LAST HORIZON</p>
-
-        <h1 class="main-title">
-            The End of<br>
-            <span>One Beautiful Voyage</span>
-        </h1>
-
-        <p class="scene-description">
-            Perjalanan telah mencapai ujungnya.
-            Namun setiap petualangan indah
-            akan selalu punya tempat untuk dimulai lagi.
-        </p>
-
-        <div class="ending-decoration">
-            ✨ 🌊 ⛵ 🌙
-        </div>
-
-        <button
-            class="game-button"
-            onclick="restartVoyage()">
-            ULANGI PETUALANGAN
-        </button>
-
-    </div>
-
-</section>
-
-
-</main>
-
-
-<!-- =================================
-     VOYAGE PROGRESS
-================================= -->
-
-<div id="voyage-progress">
-
-    <div class="progress-information">
-        <span id="scene-counter">SCENE 1 / 12</span>
-        <span id="progress-label">THE VOYAGE</span>
-    </div>
-
-    <div id="progress-track">
-        <div id="progress-fill"></div>
-    </div>
-
-</div>
-
-
-<!-- JAVASCRIPT -->
-
-<script src="script.js"></script>
-
-</body>
-    </html>
-    
+/* =========================================
+   THE SECRET VOYAGE OF UCII
+   UPGRADED CINEMATIC & GLASSMORPHISM DESIGN
+========================================= */
+
+:root {
+    --pink: #ff35c9;
+    --pink-light: #ff9be8;
+    --pink-glow: rgba(255, 53, 201, 0.45);
+    --gold: #f5cf83;
+    --gold-light: #ffe8b3;
+    --navy: #0c1026;
+    --white: #fff8ff;
+    --glass-bg: rgba(18, 16, 44, 0.42);
+    --glass-border: rgba(255, 255, 255, 0.16);
+
+    --title-font: 'Cormorant Garamond', serif;
+    --body-font: 'Poppins', sans-serif;
+    --script-font: 'Great Vibes', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: var(--body-font);
+    color: var(--white);
+    background: var(--navy);
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   LOADING SCREEN
+========================================= */
+
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 35%, #522b6e 0%, transparent 52%),
+        linear-gradient(160deg, #0b0e24, #21113b 60%, #431852);
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s ease;
+}
+
+#loading-screen::before,
+#loading-screen::after {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    filter: blur(100px);
+    background: rgba(255, 53, 201, 0.24);
+    animation: loadingGlow 6s ease-in-out infinite alternate;
+}
+
+#loading-screen::before { top: -110px; left: -110px; }
+#loading-screen::after { right: -110px; bottom: -110px; animation-delay: 2.5s; }
+
+.loading-content {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 480px);
+    text-align: center;
+    animation: fadeUp 1.3s ease both;
+}
+
+.loading-label,
+.scene-label {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 4.5px;
+    color: var(--gold);
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    background: rgba(245, 207, 131, 0.1);
+    border: 1px solid rgba(245, 207, 131, 0.25);
+}
+
+.loading-title {
+    margin-top: 22px;
+    font-family: var(--title-font);
+    font-size: clamp(44px, 10vw, 74px);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: 2px;
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.loading-title span {
+    color: var(--pink-light);
+    font-style: italic;
+}
+
+.loading-ship {
+    margin: 32px 0 22px;
+    font-size: 68px;
+    filter: drop-shadow(0 0 28px var(--pink-glow));
+    animation: shipFloat 3s ease-in-out infinite;
+}
+
+.loading-text {
+    color: #e9d8f5;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.loading-track {
+    height: 5px;
+    width: 82%;
+    margin: 18px auto 10px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#loading-progress {
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--pink), var(--gold));
+    box-shadow: 0 0 18px var(--pink);
+    transition: width 0.25s ease;
+}
+
+#loading-percent {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+#loading-screen.finished {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* =========================================
+   WORLD BACKGROUND (SKY, SUN, MOON, STARS)
+========================================= */
+
+#voyage-world {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    perspective: 1000px;
+    transition: background 2s ease;
+}
+
+.sky {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #f7a9d7 0%, #f6c3dd 38%, #f7d7d8 65%, #f8b9ca 100%);
+    transition: background 2.2s ease;
+}
+
+.time-morning .sky {
+    background: linear-gradient(180deg, #e89bc8 0%, #f6b6d3 42%, #fad7dc 78%, #f4a8c7 100%);
+}
+
+.time-noon .sky {
+    background: linear-gradient(180deg, #5da9e6 0%, #98cef5 48%, #f3c6e0 100%);
+}
+
+.time-sunset .sky {
+    background: linear-gradient(180deg, #4b3370 0%, #c9629b 48%, #ffae7d 100%);
+}
+
+.time-night .sky {
+    background: linear-gradient(180deg, #06091f 0%, #190f36 52%, #421c4a 100%);
+}
+
+/* SUN */
+.sun {
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    top: 11%;
+    right: 14%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff3cc 20%, #ffd584 100%);
+    box-shadow:
+        0 0 50px rgba(255, 225, 156, 0.75),
+        0 0 120px rgba(255, 177, 161, 0.5);
+    transition: all 2.2s ease;
+}
+
+.time-sunset .sun {
+    top: 47%;
+    right: 38%;
+    transform: scale(1.2);
+    background: radial-gradient(circle, #ffe0b2 15%, #ff9466 100%);
+}
+
+.time-night .sun {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+/* MOON */
+.moon {
+    position: absolute;
+    top: 12%;
+    left: 14%;
+    width: 68px;
+    height: 68px;
+    opacity: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffffff, #fff0c2);
+    box-shadow: 0 0 50px rgba(255, 245, 200, 0.65);
+    transition: opacity 2.2s ease, transform 2.2s ease;
+    transform: translateY(-20px);
+}
+
+.time-night .moon {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* STARS */
+.stars {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white 99%, transparent),
+        radial-gradient(2.5px 2.5px at 25% 45%, #ffe9b3 99%, transparent),
+        radial-gradient(2px 2px at 50% 15%, white 99%, transparent),
+        radial-gradient(2px 2px at 70% 30%, white 99%, transparent),
+        radial-gradient(2.5px 2.5px at 85% 18%, #ffb3e9 99%, transparent),
+        radial-gradient(2px 2px at 90% 60%, white 99%, transparent),
+        radial-gradient(2px 2px at 40% 70%, white 99%, transparent),
+        radial-gradient(2px 2px at 65% 75%, white 99%, transparent),
+        radial-gradient(1.5px 1.5px at 18% 65%, white 99%, transparent),
+        radial-gradient(1.5px 1.5px at 78% 48%, white 99%, transparent);
+    animation: twinkle 3.5s ease-in-out infinite alternate;
+    transition: opacity 2.2s ease;
+}
+
+.time-night .stars {
+    opacity: 1;
+}
+
+/* =========================================
+   CLOUDS
+========================================= */
+
+.cloud {
+    position: absolute;
+    width: 175px;
+    height: 46px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.34);
+    filter: blur(2px);
+    animation: cloudMove 36s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.cloud::before { width: 78px; height: 78px; top: -36px; left: 26px; }
+.cloud::after { width: 96px; height: 96px; top: -48px; right: 20px; }
+
+.cloud-one { top: 22%; left: -200px; }
+.cloud-two { top: 41%; left: -250px; transform: scale(0.72); animation-duration: 50s; animation-delay: -15s; }
+.cloud-three { top: 11%; left: -300px; transform: scale(0.52); animation-duration: 64s; animation-delay: -30s; }
+
+/* =========================================
+   OCEAN & WAVES
+========================================= */
+
+.ocean {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 43%;
+    overflow: hidden;
+    background: linear-gradient(180deg, #7455a8 0%, #343678 28%, #162754 68%, #0c1433 100%);
+    box-shadow: inset 0 12px 35px rgba(255, 255, 255, 0.12);
+    transition: background 2.2s ease;
+}
+
+.time-noon .ocean {
+    background: linear-gradient(180deg, #4fa2cc, #236496 55%, #113261);
+}
+
+.time-sunset .ocean {
+    background: linear-gradient(180deg, #b866a6, #5e4182 55%, #1b244d);
+}
+
+.time-night .ocean {
+    background: linear-gradient(180deg, #212252, #0d153b 60%, #050a21);
+}
+
+.wave {
+    position: absolute;
+    left: -50%;
+    width: 200%;
+    height: 115px;
+    border-radius: 45%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.wave-one { top: -55px; animation: waveMove 8s linear infinite; }
+.wave-two { top: -30px; opacity: 0.5; animation: waveMove 12s linear infinite reverse; }
+.wave-three { top: -10px; opacity: 0.28; animation: waveMove 16s linear infinite; }
+
+/* =========================================
+   SHIP STAGE
+========================================= */
+
+.ship-stage {
+    position: absolute;
+    z-index: 2;
+    bottom: 4%;
+    left: 0;
+    width: 100%;
+    height: 43%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transform-style: preserve-3d;
+}
+
+.voyage-ship {
+    width: min(76vw, 500px);
+    max-height: 100%;
+    object-fit: contain;
+    filter:
+        drop-shadow(0 24px 26px rgba(4, 7, 30, 0.55))
+        drop-shadow(0 0 25px rgba(255, 209, 143, 0.18));
+    animation: shipFloat 5s ease-in-out infinite;
+    transform-origin: center;
+}
+
+/* =========================================
+   SCENES & GLASS CARD CONTAINER
+========================================= */
+
+#voyage-container {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.scene {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 18px 110px;
+    text-align: center;
+}
+
+.scene.active {
+    display: flex;
+    animation: sceneEnter 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Bingkai Kaca Sinematik untuk setiap Scene */
+.scene-content {
+    width: min(100%, 580px);
+    position: relative;
+    z-index: 5;
+    padding: 32px 26px;
+    border-radius: 28px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        0 20px 50px rgba(8, 10, 32, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    animation: contentFloat 6s ease-in-out infinite;
+}
+
+.scene-label {
+    margin-bottom: 16px;
+}
+
+.main-title {
+    font-family: var(--title-font);
+    font-size: clamp(44px, 9.5vw, 72px);
+    font-weight: 600;
+    line-height: 0.95;
+    text-shadow: 0 6px 25px rgba(15, 10, 45, 0.35);
+}
+
+.main-title span {
+    color: var(--pink-light);
+    font-style: italic;
+}
+
+.scene-title {
+    font-family: var(--title-font);
+    font-size: clamp(36px, 7.5vw, 56px);
+    font-weight: 600;
+    line-height: 1.05;
+    color: #fff5fc;
+    text-shadow: 0 4px 20px rgba(20, 10, 45, 0.35);
+}
+
+.scene-description {
+    width: min(100%, 460px);
+    margin: 16px auto 22px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 13px;
+    line-height: 1.9;
+    font-weight: 300;
+}
+
+/* =========================================
+   BUTTONS (SHIMMER & GLOW)
+========================================= */
+
+.game-button,
+.next-button {
+    position: relative;
+    overflow: hidden;
+    min-height: 48px;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    background: linear-gradient(115deg, #ff35c9, #c444d9, #8d54db);
+    box-shadow:
+        0 10px 28px rgba(255, 53, 201, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.4s ease;
+}
+
+.game-button::after,
+.next-button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-25deg);
+    transition: left 0.6s ease;
+}
+
+.game-button:hover::after,
+.next-button:hover::after {
+    left: 140%;
+}
+
+.game-button:hover,
+.next-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 35px rgba(255, 53, 201, 0.55);
+}
+
+.game-button:active,
+.next-button:active {
+    transform: scale(0.95);
+}
+
+.next-button {
+    margin-top: 20px;
+    background: linear-gradient(115deg, #e5b063, #fae0a8);
+    color: #2c1836;
+    box-shadow: 0 10px 28px rgba(245, 207, 131, 0.35);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.small-hint {
+    margin-bottom: 12px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 11px;
+}
+
+/* =========================================
+   PASSWORD INPUT
+========================================= */
+
+.password-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+#passwordInput {
+    width: min(100%, 300px);
+    height: 50px;
+    padding: 0 22px;
+    outline: none;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+    text-align: center;
+    color: white;
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.12);
+    transition: all 0.3s ease;
+}
+
+#passwordInput::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+#passwordInput:focus {
+    border-color: var(--pink-light);
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 0 22px rgba(255, 53, 201, 0.35);
+}
+
+/* =========================================
+   FEEDBACK TEXT
+========================================= */
+
+.game-feedback {
+    min-height: 24px;
+    margin-top: 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--gold-light);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   BOARDING TICKET (SCENE 3)
+========================================= */
+
+.boarding-ticket {
+    width: min(100%, 330px);
+    margin: 20px auto;
+    padding: 24px 20px;
+    color: #462e3f;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fff5e6, #f2d2b3);
+    border: 2px dashed rgba(82, 58, 75, 0.28);
+    box-shadow: 0 18px 40px rgba(10, 8, 30, 0.35);
+    transform: rotate(-2deg);
+    opacity: 0.8;
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.boarding-ticket.opened {
+    opacity: 1;
+    transform: rotate(0) scale(1.04);
+    box-shadow: 0 0 40px rgba(255, 216, 153, 0.5);
+}
+
+.ticket-small {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.boarding-ticket h2 {
+    margin: 8px 0;
+    font-family: var(--title-font);
+    font-size: 46px;
+    color: #2d1828;
+}
+
+.ticket-line {
+    height: 1px;
+    margin: 14px 0;
+    background: rgba(82, 58, 75, 0.25);
+}
+
+.ticket-details {
+    display: grid;
+    gap: 4px;
+    font-size: 11px;
+}
+
+.ticket-details span {
+    margin-top: 6px;
+    font-size: 8px;
+    letter-spacing: 2px;
+    opacity: 0.7;
+}
+
+.ticket-stamp {
+    margin-top: 18px;
+    display: inline-block;
+    padding: 4px 14px;
+    border: 1.5px solid #8c4a6b;
+    border-radius: 6px;
+    color: #8c4a6b;
+    font-family: var(--title-font);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* =========================================
+   INTERACTIVE OBJECTS & PUZZLES
+========================================= */
+
+.interactive-object {
+    margin: 18px 0;
+}
+
+.game-object {
+    font-size: 74px;
+    display: inline-block;
+    filter: drop-shadow(0 0 25px rgba(255, 220, 160, 0.55));
+    animation: objectFloat 3s ease-in-out infinite;
+}
+
+.exploration-area,
+.pearl-options,
+.star-options,
+.bottle-options,
+.hidden-key-area,
+.treasure-gems {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px auto;
+}
+
+.explore-item,
+.pearl-option,
+.bottle-options button,
+.hidden-key-area button,
+.treasure-gems button {
+    width: 66px;
+    height: 66px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 22px;
+    font-size: 29px;
+    color: white;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 24px rgba(10, 8, 35, 0.22);
+    transition: all 0.3s ease;
+}
+
+.explore-item:hover,
+.pearl-option:hover,
+.bottle-options button:hover,
+.hidden-key-area button:hover,
+.treasure-gems button:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.22);
+    border-color: var(--gold);
+}
+
+.explore-item:active,
+.pearl-option:active,
+.bottle-options button:active,
+.hidden-key-area button:active,
+.treasure-gems button:active {
+    transform: scale(0.88);
+}
+
+.explore-item.found,
+.pearl-option.found,
+.treasure-gems button.collected {
+    background: rgba(245, 207, 131, 0.35);
+    border-color: var(--gold);
+    box-shadow: 0 0 25px rgba(245, 207, 131, 0.6);
+    opacity: 0.65;
+}
+
+.pearl-option span {
+    display: block;
+    animation: objectFloat 3s ease-in-out infinite;
+}
+
+/* STAR PUZZLE */
+.star-hint {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin: 20px 0;
+    font-size: 30px;
+    filter: drop-shadow(0 0 18px rgba(255, 220, 130, 0.8));
+}
+
+.star-options {
+    flex-direction: column;
+    gap: 10px;
+}
+
+.star-options button {
+    width: min(100%, 250px);
+    padding: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    color: white;
+    background: rgba(255, 255, 255, 0.12);
+    transition: 0.3s ease;
+}
+
+.star-options button:hover {
+    background: rgba(255, 53, 201, 0.25);
+    border-color: var(--pink-light);
+}
+
+/* =========================================
+   SCENE 11: HBD CARD & PHOTO GALLERY
+========================================= */
+
+.treasure-scroll-area {
+    max-height: 76vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.treasure-scroll-area::-webkit-scrollbar {
+    display: none;
+}
+
+.treasure-chest {
+    font-size: 74px;
+    margin: 8px auto;
+    cursor: pointer;
+    display: inline-block;
+    filter: drop-shadow(0 0 28px rgba(245, 207, 131, 0.6));
+    animation: objectFloat 3s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.treasure-chest:hover {
+    transform: scale(1.1);
+}
+
+#hbd-surprise-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 16px;
+    animation: fadeUp 0.9s ease both;
+}
+
+/* KARTU UCAPAN HBD */
+.hbd-glass-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 53, 201, 0.1));
+    border: 1px solid rgba(245, 207, 131, 0.4);
+    border-radius: 22px;
+    padding: 24px 20px;
+    box-shadow: 0 15px 35px rgba(10, 12, 35, 0.35);
+}
+
+.hbd-badge {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.hbd-script-title {
+    font-family: var(--script-font);
+    font-size: clamp(38px, 8vw, 50px);
+    font-weight: 400;
+    color: var(--pink-light);
+    text-shadow: 0 0 22px rgba(255, 53, 201, 0.6);
+    margin-bottom: 10px;
+}
+
+.hbd-text {
+    font-size: 12.5px;
+    line-height: 1.85;
+    color: var(--white);
+    font-weight: 300;
+}
+
+.hbd-sign {
+    margin-top: 14px;
+    font-family: var(--title-font);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--gold);
+}
+
+/* GALERI FOTO KENANGAN */
+.gallery-glass-card {
+    background: rgba(12, 16, 38, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 22px;
+    padding: 20px 16px;
+}
+
+.gallery-title {
+    font-family: var(--title-font);
+    font-size: 25px;
+    color: var(--gold);
+    margin-bottom: 4px;
+}
+
+.gallery-desc {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 14px;
+}
+
+.upload-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.upload-controls input[type="text"] {
+    width: 100%;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    font-size: 12px;
+    text-align: center;
+    outline: none;
+}
+
+.upload-controls input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.upload-controls input[type="text"]:focus {
+    border-color: var(--pink-light);
+}
+
+.upload-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-outline {
+    flex: 1;
+    min-height: 42px;
+    border-radius: 50px;
+    border: 1px solid var(--gold);
+    background: rgba(245, 207, 131, 0.12);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 
