@@ -964,3 +964,280 @@ body {
 .scene.active {
     animation: sceneAppear 1.2s ease both;
 }
+
+/* =========================================
+   THE SECRET VOYAGE OF UCII
+   3D CINEMATIC ANIMATION UPGRADE
+========================================= */
+
+/* SMOOTH CINEMATIC WORLD */
+
+#voyage-world {
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    overflow: hidden;
+}
+
+.sky {
+    transition:
+        background 3s ease,
+        filter 3s ease;
+}
+
+/* =========================================
+   CINEMATIC LIGHTING
+========================================= */
+
+#voyage-world::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+        radial-gradient(
+            ellipse at 50% 65%,
+            rgba(255, 80, 190, 0.18),
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,0.08),
+            transparent 45%,
+            rgba(255, 80, 190, 0.12)
+        );
+    animation: cinematicGlow 7s ease-in-out infinite alternate;
+}
+
+@keyframes cinematicGlow {
+    from {
+        opacity: 0.45;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   3D SHIP MOVEMENT
+========================================= */
+
+.ship-stage {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    will-change: transform;
+}
+
+.voyage-ship {
+    transform-style: preserve-3d;
+    filter:
+        drop-shadow(0 15px 12px rgba(0,0,0,0.35))
+        drop-shadow(0 0 18px rgba(255, 80, 190, 0.3));
+    animation:
+        shipFloat 4s ease-in-out infinite,
+        shipTilt 7s ease-in-out infinite;
+    will-change: transform, filter;
+}
+
+@keyframes shipFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -16px;
+    }
+}
+
+@keyframes shipTilt {
+    0%, 100% {
+        rotate: 0deg;
+    }
+    25% {
+        rotate: 1deg;
+    }
+    75% {
+        rotate: -1deg;
+    }
+}
+
+/* =========================================
+   OCEAN DEPTH
+========================================= */
+
+.ocean {
+    transform-style: preserve-3d;
+    perspective: 900px;
+}
+
+.wave-back {
+    animation: waveBack 9s ease-in-out infinite alternate;
+    filter: blur(2px);
+}
+
+.wave-middle {
+    animation: waveMiddle 6s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 12px rgba(255, 90, 210, 0.25));
+}
+
+.wave-front {
+    animation: waveFront 4s ease-in-out infinite alternate;
+    filter: drop-shadow(0 -5px 12px rgba(255, 100, 220, 0.2));
+}
+
+@keyframes waveBack {
+    from {
+        transform: translateX(-3%) scaleY(1);
+    }
+    to {
+        transform: translateX(3%) scaleY(1.08);
+    }
+}
+
+@keyframes waveMiddle {
+    from {
+        transform: translateX(3%) translateY(0);
+    }
+    to {
+        transform: translateX(-3%) translateY(-9px);
+    }
+}
+
+@keyframes waveFront {
+    from {
+        transform: translateX(-2%) translateY(0) scaleY(1);
+    }
+    to {
+        transform: translateX(2%) translateY(-12px) scaleY(1.08);
+    }
+}
+
+/* =========================================
+   MOVING CLOUDS
+========================================= */
+
+.cloud {
+    will-change: transform;
+    animation: cloudDrift 35s linear infinite;
+}
+
+.cloud:nth-child(2) {
+    animation-duration: 48s;
+    animation-direction: reverse;
+}
+
+.cloud:nth-child(3) {
+    animation-duration: 60s;
+}
+
+@keyframes cloudDrift {
+    from {
+        translate: -35px 0;
+    }
+    to {
+        translate: 75px 8px;
+    }
+}
+
+/* =========================================
+   MAGICAL PINK PARTICLES
+========================================= */
+
+#voyage-world::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.55;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255,90,210,.8) 1.5px, transparent 3px),
+        radial-gradient(circle, rgba(255,215,140,.8) 1px, transparent 2px);
+    background-size: 95px 110px, 150px 170px, 210px 190px;
+    animation: magicalParticles 18s linear infinite;
+}
+
+@keyframes magicalParticles {
+    from {
+        background-position: 0 0, 30px 50px, 80px 20px;
+    }
+    to {
+        background-position: 0 -220px, 30px -300px, 80px -180px;
+    }
+}
+
+/* =========================================
+   SCENE CINEMATIC ENTRANCE
+========================================= */
+
+.scene.active {
+    animation: cinematicScene 1.3s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes cinematicScene {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.96);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* =========================================
+   CINEMATIC BUTTONS
+========================================= */
+
+button {
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        filter .3s ease;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+    filter: brightness(1.12);
+    box-shadow: 0 8px 28px rgba(255, 60, 190, .35);
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+/* =========================================
+   MOBILE PERFORMANCE
+========================================= */
+
+@media (max-width: 600px) {
+    .voyage-ship {
+        filter:
+            drop-shadow(0 10px 8px rgba(0,0,0,.3))
+            drop-shadow(0 0 12px rgba(255,80,190,.25));
+    }
+
+    #voyage-world::before {
+        animation-duration: 9s;
+    }
+
+    #voyage-world::after {
+        opacity: .35;
+    }
+}
+
+/* REDUCE MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .voyage-ship,
+    .cloud,
+    .wave-back,
+    .wave-middle,
+    .wave-front,
+    #voyage-world::before,
+    #voyage-world::after {
+        animation: none !important;
+    }
+}
