@@ -305,6 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+
 /* BACKGROUND MUSIC SYSTEM */
 
 const backgroundMusic = document.getElementById("background-music");
