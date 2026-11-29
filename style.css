@@ -92,3 +92,59 @@ button:active {
   to { opacity: 1; }
 }
 
+/* CINEMATIC OCEAN WAVES */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  pointer-events: none;
+  border-radius: 50% 50% 0 0 / 35% 45% 0 0;
+}
+
+.hero::before {
+  bottom: -45px;
+  height: 120px;
+  background: linear-gradient(
+    180deg,
+    #1d5775,
+    #0b304d
+  );
+  opacity: 0.8;
+  animation: oceanWave 7s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  bottom: -65px;
+  height: 130px;
+  background: linear-gradient(
+    180deg,
+    #34718a,
+    #102e49
+  );
+  opacity: 0.55;
+  animation: oceanWave 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes oceanWave {
+  0% {
+    transform: translateX(-4%) rotate(0deg);
+  }
+  100% {
+    transform: translateX(4%) rotate(2deg);
+  }
+  }
+  
