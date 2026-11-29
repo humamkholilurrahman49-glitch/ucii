@@ -304,3 +304,37 @@ document.addEventListener("DOMContentLoaded", () => {
         ship.style.transformOrigin = "center center";
     }
 });
+/* =========================================
+   BACKGROUND MUSIC SYSTEM
+========================================= */
+
+const backgroundMusic = document.getElementById("background-music");
+const musicButton = document.getElementById("music-toggle");
+
+let musicPlaying = false;
+
+function toggleMusic() {
+    if (!backgroundMusic) return;
+
+    if (!musicPlaying) {
+        backgroundMusic.volume = 0.45;
+
+        backgroundMusic.play().then(() => {
+            musicPlaying = true;
+
+            if (musicButton) {
+                musicButton.textContent = "🎵 MUSIC ON";
+            }
+        }).catch(error => {
+            console.log("Music playback failed:", error);
+        });
+
+    } else {
+        backgroundMusic.pause();
+        musicPlaying = false;
+
+        if (musicButton) {
+            musicButton.textContent = "🔇 MUSIC OFF";
+        }
+    }
+}
