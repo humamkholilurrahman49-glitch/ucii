@@ -1,8 +1,21 @@
 
-/* =================================
+/* =========================================
    THE SECRET VOYAGE OF UCII
-   FANTASY SAILOR EDITION
-================================= */
+   COMPLETE DESIGN - 12 SCENES
+   NAVY BLUE x GOLD
+========================================= */
+
+/* IMPORTED FONTS */
+:root {
+  --navy: #06152e;
+  --deep-navy: #020a19;
+  --blue: #102b50;
+  --light-blue: #8da9c9;
+  --gold: #d8b66a;
+  --light-gold: #f5dfa4;
+  --white: #fff9eb;
+  --muted: #c1c8d4;
+}
 
 /* RESET */
 * {
@@ -11,210 +24,718 @@
   box-sizing: border-box;
 }
 
-/* BODY */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   min-height: 100vh;
-  background: #071629;
-  color: #f8edcf;
-  font-family: Georgia, serif;
   overflow-x: hidden;
-}
-
-/* HERO SECTION */
-.hero {
+  background: var(--deep-navy);
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
   position: relative;
-  isolation: isolate;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 40px 20px 100px;
-  overflow: hidden;
-
-  background:
-    radial-gradient(
-      ellipse at 50% 80%,
-      #17496a,
-      transparent 55%
-    ),
-    linear-gradient(
-      180deg,
-      #06101f,
-      #0b2943 75%,
-      #061629
-    );
 }
 
-/* CONTENT ABOVE WAVES */
-.hero > * {
+/* BACKGROUND */
+.ocean-background {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse at 50% 15%, #19395f 0%, transparent 55%),
+    linear-gradient(180deg, #06152e 0%, #0a2443 55%, #020a19 100%);
+}
+
+.stars-background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.65;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white 99%, transparent),
+    radial-gradient(2px 2px at 70% 20%, #f5dfa4 99%, transparent),
+    radial-gradient(1px 1px at 40% 65%, white 99%, transparent),
+    radial-gradient(2px 2px at 85% 70%, white 99%, transparent),
+    radial-gradient(1px 1px at 15% 85%, #f5dfa4 99%, transparent);
+  background-size: 250px 250px;
+  animation: starsMove 20s linear infinite;
+}
+
+@keyframes starsMove {
+  from { background-position: 0 0; }
+  to { background-position: 250px 250px; }
+}
+
+/* MAIN */
+#voyage {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.scene {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  padding: 90px 22px;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.scene.active {
+  display: flex;
+  animation: sceneAppear 1s ease both;
+}
+
+@keyframes sceneAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scene-content,
+.hero-content {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
   position: relative;
   z-index: 2;
 }
 
-/* STARS */
-.stars {
-  color: #e6c477;
-  font-size: 25px;
-  letter-spacing: 12px;
-  margin-bottom: 30px;
-  animation: twinkle 2s infinite alternate;
+.scene-content {
+  padding: 20px 0;
 }
 
-/* MAIN TITLE */
-h1 {
-  font-size: clamp(32px, 8vw, 64px);
-  line-height: 1.2;
-  color: #f0d18a;
-  text-shadow: 0 0 25px #c69a4c66;
+/* TYPOGRAPHY */
+h1,
+h2,
+h3 {
+  font-family: 'Cinzel', serif;
+  font-weight: 500;
 }
 
-/* SUBTITLE */
+h2 {
+  color: var(--light-gold);
+  font-size: clamp(27px, 6vw, 48px);
+  letter-spacing: 3px;
+  margin: 18px 0;
+}
+
+h3 {
+  color: var(--gold);
+  letter-spacing: 1.5px;
+}
+
+p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  margin: 12px auto;
+  max-width: 600px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
 .subtitle {
+  color: var(--light-gold);
+  font-size: 11px;
+  letter-spacing: 5px;
   margin-top: 20px;
-  font-size: 15px;
-  letter-spacing: 4px;
-  line-height: 1.8;
-  color: #c5d5df;
 }
 
-/* FANTASY SHIP */
-.ship {
-  width: min(88vw, 520px);
-  max-height: 360px;
-  object-fit: contain;
-  margin: 25px 0;
-  animation: sail 3s ease-in-out infinite;
-  filter: drop-shadow(0 15px 20px #0005);
+.ornament {
+  color: var(--gold);
+  letter-spacing: 5px;
+  margin: 20px 0;
 }
 
-/* BUTTON */
-button {
-  padding: 20px 32px;
-  border: 1px solid #e3c477;
-  border-radius: 40px;
-  background: #c29a50;
-  color: #071629;
-  font-size: 15px;
-  font-weight: bold;
+.small-note {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+
+/* BUTTONS */
+.gold-button {
+  display: inline-block;
+  margin: 25px auto 10px;
+  padding: 15px 28px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: linear-gradient(135deg, #e7ca83, #b28b42);
+  color: #101b2b;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 2px;
   cursor: pointer;
-  transition: .3s ease;
+  transition: 0.35s ease;
+  box-shadow: 0 5px 25px rgba(216, 182, 106, 0.15);
 }
 
-button:hover {
-  background: #e2bd70;
+.gold-button:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 25px #c29a5055;
+  background: var(--light-gold);
+  box-shadow: 0 8px 30px rgba(216, 182, 106, 0.35);
 }
 
-button:active {
-  transform: scale(.96);
+.text-button {
+  border: none;
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+  font-size: 10px;
+  padding: 12px;
 }
 
-/* WELCOME MESSAGE */
-#welcome {
+/* SCENE 01 - HERO */
+.hero {
+  background:
+    linear-gradient(180deg, rgba(2, 10, 25, 0.1), rgba(2, 10, 25, 0.65));
+}
+
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(38px, 10vw, 85px);
+  line-height: 1.15;
+  letter-spacing: 4px;
+  text-shadow: 0 0 30px rgba(216, 182, 106, 0.15);
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.ship-container {
+  width: 100%;
+  margin: 15px auto;
+  display: flex;
+  justify-content: center;
+}
+
+.ship {
+  width: min(90%, 480px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.5));
+  animation: shipFloat 4s ease-in-out infinite;
+}
+
+@keyframes shipFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-15px) rotate(1deg); }
+}
+
+.hero-description {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--light-gold);
+}
+
+.scroll-hint {
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 35px;
+  opacity: 0.6;
+}
+
+/* SCENE 02 - SECRET GATE */
+.secret-gate {
+  background: radial-gradient(ellipse at center, rgba(28, 56, 88, 0.6), transparent 75%);
+}
+
+.password-box {
+  max-width: 400px;
+  margin: 35px auto;
+  padding: 30px 20px;
+  border: 1px solid rgba(216, 182, 106, 0.45);
+  background: rgba(2, 10, 25, 0.5);
+  border-radius: 8px;
+}
+
+.password-box label {
+  display: block;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.password-box input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--gold);
+  outline: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  text-align: center;
+  font-size: 15px;
+  border-radius: 3px;
+}
+
+.password-box input::placeholder {
+  color: #9ca9b9;
+}
+
+.error-message {
   display: none;
+  color: #ff9d9d;
+  font-size: 11px;
+}
+
+/* SCENE 03 - BOARDING PASS */
+.boarding-ticket {
+  max-width: 470px;
+  margin: 35px auto;
+  padding: 25px;
+  color: #182238;
+  background: linear-gradient(135deg, #f7edcf, #dfc78f);
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+  position: relative;
+  text-align: left;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.ticket-divider {
+  border-top: 1px dashed rgba(24, 34, 56, 0.45);
+  margin: 20px 0;
+}
+
+.boarding-ticket h3 {
+  text-align: center;
+  color: #253958;
+  font-size: 20px;
+  margin: 20px 0;
+}
+
+.ticket-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px 15px;
+}
+
+.ticket-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ticket-details small {
+  color: #77633e;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.ticket-details strong {
+  color: #17263c;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+}
+
+.ticket-note {
+  color: #55452a;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* SCENE 04 - OPEN OCEAN */
+.open-ocean {
+  background:
+    radial-gradient(ellipse at center, rgba(35, 75, 112, 0.35), transparent 75%);
+}
+
+.story-text {
+  color: var(--light-gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-style: italic;
   margin-top: 30px;
-  line-height: 1.8;
+}
+
+/* SCENE 05 - MEMORY ISLAND */
+.memory-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 620px;
+  margin: 35px auto;
+}
+
+.polaroid {
+  background: #f5f0e4;
+  padding: 10px 10px 18px;
+  transform: rotate(-2deg);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  transition: 0.35s;
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-7px);
+}
+
+.photo-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #8299ae, #344d6b);
+  color: white;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.polaroid p {
+  color: #29354a;
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  margin: 12px 0 0;
+  line-height: 1.4;
+}
+
+/* SCENE 06 - PEARL LAGOON */
+.pearl-game {
   max-width: 500px;
-  font-size: clamp(18px, 5vw, 28px);
-  color: #f8edcf;
+  margin: 35px auto;
+  padding: 25px 15px;
+  border: 1px solid rgba(216, 182, 106, 0.3);
+  background: rgba(2, 10, 25, 0.4);
+  border-radius: 10px;
 }
 
-/* OCEAN WAVES */
-.hero::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  left: -25%;
-  width: 150%;
-  border-radius: 50% 50% 0 0 / 35% 45% 0 0;
-  pointer-events: none;
-  z-index: 1;
+.game-instruction {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
-.hero::before {
-  bottom: -45px;
-  height: 120px;
-  background: linear-gradient(
-    180deg,
-    #1d5775,
-    #0b304d
-  );
-  opacity: .8;
-  animation: oceanWave 7s ease-in-out infinite alternate;
+.shell-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px auto;
 }
 
-.hero::after {
-  bottom: -65px;
-  height: 130px;
-  background: linear-gradient(
-    180deg,
-    #34718a,
-    #102e49
-  );
-  opacity: .55;
-  animation: oceanWave 10s ease-in-out infinite alternate-reverse;
+.shell {
+  width: 75px;
+  height: 75px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: rgba(216, 182, 106, 0.1);
+  font-size: 35px;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-/* SHIP ANIMATION */
-@keyframes sail {
-  0%, 100% {
-    transform: translateY(0) rotate(-2deg);
-  }
-
-  50% {
-    transform: translateY(-15px) rotate(2deg);
-  }
+.shell:hover {
+  transform: translateY(-8px);
+  background: rgba(216, 182, 106, 0.25);
 }
 
-/* WAVE ANIMATION */
-@keyframes oceanWave {
-  0% {
-    transform: translateX(-4%) rotate(0deg);
-  }
-
-  100% {
-    transform: translateX(4%) rotate(2deg);
-  }
+#pearlResult {
+  min-height: 45px;
+  color: var(--light-gold);
 }
 
-/* TWINKLING STARS */
-@keyframes twinkle {
-  from {
-    opacity: .5;
-  }
+/* SCENE 07 - SUNSET */
+.sunset-passage {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(181, 105, 75, 0.4), transparent 65%),
+    linear-gradient(180deg, rgba(22, 38, 69, 0.3), rgba(88, 46, 55, 0.2));
+}
 
-  to {
-    opacity: 1;
-  }
+/* SCENE 08 - STARRY SEA */
+.starry-sea {
+  background:
+    radial-gradient(ellipse at center, rgba(39, 49, 104, 0.35), transparent 75%);
+}
+
+.star-display {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 35px auto;
+}
+
+.star-display span {
+  color: var(--light-gold);
+  font-size: 30px;
+  animation: starTwinkle 2s infinite alternate;
+}
+
+.star-display span:nth-child(even) {
+  animation-delay: 1s;
+}
+
+@keyframes starTwinkle {
+  from { opacity: 0.3; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+.wish-card {
+  max-width: 450px;
+  margin: 30px auto;
+  padding: 30px 20px;
+  border: 1px solid rgba(216, 182, 106, 0.45);
+  background: rgba(2, 10, 25, 0.55);
+  border-radius: 8px;
+}
+
+.wish-card h3 {
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+/* SCENE 09 - MESSAGE BAY */
+.bottle-message {
+  max-width: 470px;
+  margin: 30px auto;
+  padding: 30px 20px;
+  border: 1px solid rgba(216, 182, 106, 0.35);
+  background: rgba(2, 10, 25, 0.45);
+  border-radius: 10px;
+}
+
+.bottle-icon {
+  font-size: 55px;
+  margin-bottom: 15px;
+  animation: bottleFloat 3s ease-in-out infinite;
+}
+
+@keyframes bottleFloat {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.bottle-message h3 {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.letter-content {
+  display: none;
+  margin-top: 25px;
+  padding: 25px 20px;
+  background: #f4e8c9;
+  color: #27334a;
+  text-align: left;
+  border-radius: 4px;
+  animation: sceneAppear 0.8s ease;
+}
+
+.letter-content p {
+  color: #27334a;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* SCENE 10 - SECRET ISLAND */
+.secret-island {
+  background:
+    radial-gradient(ellipse at center, rgba(113, 76, 100, 0.4), transparent 70%),
+    linear-gradient(180deg, #102442, #1b2545);
+}
+
+.birthday-crown {
+  font-size: 55px;
+  margin: 25px auto;
+  animation: crownFloat 3s ease-in-out infinite;
+}
+
+@keyframes crownFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.birthday-intro {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.birthday-title {
+  color: var(--light-gold);
+  font-size: clamp(38px, 9vw, 75px);
+  line-height: 1.2;
+  letter-spacing: 5px;
+  text-shadow: 0 0 35px rgba(245, 223, 164, 0.35);
+  margin: 20px 0;
+}
+
+.birthday-wish {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--light-gold);
+  margin-top: 25px;
+}
+
+.celebration-stars {
+  color: var(--gold);
+  font-size: 30px;
+  letter-spacing: 8px;
+  margin: 25px auto;
+}
+
+/* SCENE 11 - FINAL TREASURE */
+.treasure-chest {
+  max-width: 470px;
+  margin: 30px auto;
+  padding: 30px 20px;
+  border: 1px solid rgba(216, 182, 106, 0.4);
+  background: rgba(2, 10, 25, 0.5);
+  border-radius: 10px;
+}
+
+.treasure-icon {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.treasure-chest h3 {
+  font-size: 15px;
+}
+
+.final-gallery .polaroid {
+  max-width: 230px;
+  margin: auto;
+}
+
+/* SCENE 12 - LAST HORIZON */
+.last-horizon {
+  background:
+    radial-gradient(ellipse at center, rgba(32, 66, 101, 0.35), transparent 70%);
+}
+
+.closing-title {
+  color: var(--light-gold);
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+  line-height: 2;
+  letter-spacing: 2px;
+  margin: 35px auto;
+}
+
+.closing-symbol {
+  color: var(--gold);
+  font-size: 55px;
+  margin: 35px auto;
+  animation: shipFloat 4s ease-in-out infinite;
+}
+
+.last-horizon h3 {
+  font-size: 15px;
+  letter-spacing: 3px;
 }
 
 /* MOBILE RESPONSIVE */
-@media (max-width: 480px) {
-  .hero {
-    padding: 35px 18px 100px;
+@media (max-width: 600px) {
+
+  .scene {
+    padding: 65px 18px;
+    min-height: 100vh;
   }
 
-  .ship {
-    width: 90vw;
-    max-height: 330px;
-  }
-
-  button {
-    width: min(100%, 420px);
-    padding: 18px 15px;
+  .hero h1 {
+    font-size: clamp(34px, 10vw, 55px);
+    letter-spacing: 2px;
   }
 
   .subtitle {
-    font-size: 13px;
+    font-size: 9px;
     letter-spacing: 3px;
+  }
+
+  .ship {
+    width: 100%;
+    max-width: 390px;
+  }
+
+  .gold-button {
+    padding: 14px 20px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  h2 {
+    font-size: 27px;
+    letter-spacing: 2px;
+  }
+
+  p {
+    font-size: 13px;
+  }
+
+  .memory-gallery {
+    gap: 15px;
+  }
+
+  .polaroid {
+    padding: 7px 7px 13px;
+  }
+
+  .polaroid p {
+    font-size: 10px;
+  }
+
+  .ticket-details {
+    gap: 20px 10px;
+  }
+
+  .ticket-details strong {
+    font-size: 9px;
+  }
+
+  .shell {
+    width: 65px;
+    height: 65px;
+    font-size: 30px;
+  }
+
+  .birthday-title {
+    letter-spacing: 2px;
+  }
+
+  .closing-title {
+    font-size: 14px;
   }
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
+/* ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -222,5 +743,6 @@ button:active {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
