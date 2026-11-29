@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11152f">
 
     <title>THE SECRET VOYAGE OF UCII</title>
 
@@ -11,427 +12,640 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 
-    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- BACKGROUND WORLD -->
-    <div id="voyage-world" class="time-morning">
+<!-- =================================
+     LOADING SCREEN
+================================= -->
 
-        <div class="sky"></div>
+<div id="loading-screen">
+    <div class="loading-content">
+        <p class="loading-label">A SPECIAL JOURNEY BEGINS</p>
 
-        <div class="sun"></div>
-        <div class="moon"></div>
+        <h1 class="loading-title">
+            THE SECRET<br>
+            <span>VOYAGE OF UCII</span>
+        </h1>
 
-        <div class="stars"></div>
+        <div class="loading-ship">⛵</div>
 
-        <div class="cloud cloud-one"></div>
-        <div class="cloud cloud-two"></div>
-        <div class="cloud cloud-three"></div>
+        <p class="loading-text">Menyiapkan kapal dan petualangan...</p>
 
-        <!-- OCEAN -->
-        <div class="ocean">
-            <div class="wave-back"></div>
-            <div class="wave-middle"></div>
-            <div class="wave-front"></div>
+        <div class="loading-track">
+            <div id="loading-progress"></div>
         </div>
 
-        <!-- SHIP -->
-        <div id="ship-stage" class="ship-stage">
-            <img
-                id="voyage-ship"
-                class="voyage-ship"
-                src="assets/images/0afbf867-79dd-4cbe-b620-b4103ed8edb8.png"
-                alt="Fantasy Sailor Ship">
+        <p id="loading-percent">0%</p>
+    </div>
+</div>
+
+
+<!-- =================================
+     MAIN WORLD
+================================= -->
+
+<div id="voyage-world" class="time-morning">
+
+    <div class="sky"></div>
+    <div class="sun"></div>
+    <div class="moon"></div>
+    <div class="stars"></div>
+
+    <div class="cloud cloud-one"></div>
+    <div class="cloud cloud-two"></div>
+    <div class="cloud cloud-three"></div>
+
+    <div class="ocean">
+        <div class="wave wave-one"></div>
+        <div class="wave wave-two"></div>
+        <div class="wave wave-three"></div>
+    </div>
+
+    <!-- KAPAL UTAMA -->
+
+    <div class="ship-stage" id="ship-stage">
+        <img
+            src="assets/images/0afbf867-79dd-4cbe-b620-b4103ed8edb8.png"
+            alt="Fantasy Sailor Ship"
+            class="voyage-ship"
+        >
+    </div>
+
+</div>
+
+
+<!-- =================================
+     MUSIC
+================================= -->
+
+<audio
+    id="background-music"
+    src="assets/music/background.mp3"
+    loop
+    preload="auto">
+</audio>
+
+<button id="music-toggle" onclick="toggleMusic()">
+    MUSIC ON
+</button>
+
+
+<!-- =================================
+     GAME INTERFACE
+================================= -->
+
+<main id="voyage-container">
+
+
+<!-- SCENE 1 : LOADING HARBOR -->
+
+<section class="scene active" id="scene-1">
+
+    <div class="scene-content">
+
+        <p class="scene-label">CHAPTER 01 · THE BEGINNING</p>
+
+        <h1 class="main-title">
+            The Voyage<br>
+            <span>Begins Here</span>
+        </h1>
+
+        <p class="scene-description">
+            Sebuah perjalanan rahasia akan segera dimulai.
+            Kapal sudah siap, Kapten. Tinggal menunggu
+            waktu yang tepat untuk berlayar.
+        </p>
+
+        <div class="scene-action">
+            <p class="small-hint">Kapal sedang bersiap...</p>
+
+            <button
+                class="game-button hidden"
+                id="start-button"
+                onclick="startVoyage()">
+                MULAI PETUALANGAN
+            </button>
         </div>
 
     </div>
 
+</section>
 
-    <!-- MUSIC -->
-    <audio
-        id="background-music"
-        src="assets/music/background.mp3"
-        loop>
-    </audio>
 
-    <button
-        id="music-toggle"
-        onclick="toggleMusic()"
-        aria-label="Toggle background music">
-        🎵 MUSIC ON
-    </button>
+<!-- SCENE 2 : SECRET GATE -->
 
+<section class="scene" id="scene-2">
 
-    <!-- MAIN VOYAGE -->
-    <main id="voyage-container">
+    <div class="scene-content">
 
-        <!-- SCENE 1 -->
-        <section class="scene active" id="scene-1">
-            <div class="scene-content">
+        <p class="scene-label">CHAPTER 02 · SECRET GATE</p>
 
-                <p class="eyebrow">A MAGICAL BIRTHDAY JOURNEY</p>
+        <h2 class="scene-title">Gerbang Rahasia</h2>
 
-                <h1 class="main-title">
-                    THE SECRET
-                    <span>VOYAGE</span>
-                    OF UCII
-                </h1>
+        <p class="scene-description">
+            Sebelum memasuki lautan rahasia,
+            Kapten harus membuktikan bahwa ia
+            mengetahui kata sandinya.
+        </p>
 
-                <p class="scene-description">
-                    Somewhere beyond the horizon,
-                    a special journey is waiting for you.
-                </p>
+        <div class="password-area">
 
-                <p class="script-text">A journey made for you</p>
+            <input
+                type="password"
+                id="passwordInput"
+                placeholder="Masukkan password..."
+                autocomplete="off"
+            >
 
-                <button onclick="startVoyage()">
-                    BEGIN THE VOYAGE
-                </button>
+            <button
+                class="game-button"
+                onclick="checkPassword()">
+                BUKA GERBANG
+            </button>
 
-            </div>
-        </section>
+            <p id="passwordError" class="game-feedback"></p>
 
-
-        <!-- SCENE 2 -->
-        <section class="scene" id="scene-2">
-            <div class="scene-content">
-
-                <p class="eyebrow">THE SECRET GATE</p>
-
-                <h2 class="scene-title">
-                    A Little Secret
-                </h2>
-
-                <p class="scene-description">
-                    Every journey has a secret.
-                    Only the right person can enter.
-                </p>
-
-                <input
-                    type="password"
-                    id="passwordInput"
-                    placeholder="Enter the secret password">
-
-                <p id="passwordError"></p>
-
-                <button onclick="checkPassword()">
-                    UNLOCK THE GATE
-                </button>
-
-            </div>
-        </section>
-
-
-        <!-- SCENE 3 -->
-        <section class="scene" id="scene-3">
-            <div class="scene-content">
-
-                <p class="eyebrow">BOARDING HARBOR</p>
-
-                <h2 class="scene-title">
-                    Your Journey Begins
-                </h2>
-
-                <div class="ticket">
-                    <p>PASSENGER</p>
-                    <h2>UCII</h2>
-
-                    <p>DESTINATION</p>
-                    <h3>THE ISLAND OF HAPPINESS</h3>
-
-                    <p>VOYAGE NO. 001</p>
-                </div>
-
-                <button onclick="nextScene(4)">
-                    BOARD THE SHIP
-                </button>
-
-            </div>
-        </section>
-
-
-        <!-- SCENE 4 -->
-        <section class="scene" id="scene-4">
-            <div class="scene-content">
-
-                <p class="eyebrow">OPEN OCEAN</p>
-
-                <h2 class="scene-title">
-                    Let The Journey Begin
-                </h2>
-
-                <p class="scene-description">
-                    The waves are calling,
-                    and a beautiful adventure awaits.
-                </p>
-
-                <button onclick="nextScene(5)">
-                    SAIL FORWARD
-                </button>
-
-            </div>
-        </section>
-
-
-        <!-- SCENE 5 -->
-        <section class="scene" id="scene-5">
-            <div class="scene-content">
-
-                <p class="eyebrow">MEMORY ISLAND</p>
-
-                <h2 class="scene-title">
-                    Little Pieces of You
-                </h2>
-
-                <p class="scene-description">
-                    Some moments are too beautiful
-                    to be forgotten.
-                </p>
-
-                <div id="memory-gallery">
-                    <!-- FOTO AKAN DITAMBAHKAN NANTI -->
-                </div>
-
-                <p class="script-text">
-                    Every picture tells a story.
-                </p>
-
-                <button onclick="nextScene(6)">
-                    EXPLORE THE ISLAND
-                </button>
-
-            </div>
-        </section>
-
-
-        <!-- SCENE 6 -->
-        <section class="scene" id="scene-6">
-            <div class="scene-content">
-
-                <p class="eyebrow">PEARL LAGOON</p>
-
-                <h2 class="scene-title">
-                    Find The Hidden Pearl
-                </h2>
-
-                <p class="scene-description">
-                    A little treasure is waiting beneath the sea.
-                </p>
-
-                <div class="pearl-game">
-
-                    <button class="pearl-option" onclick="findPearl(1)">
-                        ✦
-                    </button>
-
-                    <button class="pearl-option" onclick="findPearl(2)">
-                        ✦
-                    </button>
-
-                    <button class="pearl-option" onclick="findPearl(3)">
-                        ✦
-                    </button>
-
-                </div>
-
-                <p id="pearl-result"></p>
-
-                <button onclick="resetPearlGame()">
-                    TRY AGAIN
-                </button>
-
-                <button onclick="nextScene(7)">
-                    CONTINUE VOYAGE
-                </button>
-
-            </div>
-        </section>
-
-
-        <!-- SCENE 7 -->
-        <section class="scene" id="scene-7">
-            <div class="scene-content">
-
-                <p class="eyebrow">SUNSET PASSAGE</p>
-
-                <h2 class="scene-title">
-                    Golden Memories
-                </h2>
-
-                <p class="scene-description">
-                    As the sun goes down,
-                    the beauty of this journey shines brighter.
-                </p>
-
-                <p class="script-text">
-                    You make ordinary moments magical.
-                </p>
-
-                <button onclick="nextScene(8)">
-                    FOLLOW THE LIGHT
-                </button>
-
-            </div>
-        </section>
-
-
-        <!-- SCENE 8 -->
-        <section class="scene" id="scene-8">
-            <div class="scene-content">
-
-                <p class="eyebrow">STARRY SEA</p>
-
-                <h2 class="scene-title">
-                    Under A Thousand Stars
-                </h2>
-
-                <p class="scene-description">
-                    Even the darkest sky
-                    can hold the brightest wishes.
-                </p>
-
-                <button onclick="nextScene(9)">
-                    MAKE A WISH
-                </button>
-
-            </div>
-        </section>
-
-
-        <!-- SCENE 9 -->
-        <section class="scene" id="scene-9">
-            <div class="scene-content">
-
-                <p class="eyebrow">MESSAGE BAY</p>
-
-                <h2 class="scene-title">
-                    A Letter For You
-                </h2>
-
-                <p class="scene-description">
-                    Somewhere in this ocean,
-                    a little message has been waiting.
-                </p>
-
-                <button onclick="openLetter()">
-                    OPEN THE LETTER
-                </button>
-
-                <div id="birthday-letter">
-                    <p class="script-text">
-                        A special message is waiting for you...
-                    </p>
-                </div>
-
-                <button onclick="nextScene(10)">
-                    KEEP SAILING
-                </button>
-
-            </div>
-        </section>
-
-
-        <!-- SCENE 10 -->
-        <section class="scene" id="scene-10">
-            <div class="scene-content">
-
-                <p class="eyebrow">UCII'S SECRET ISLAND</p>
-
-                <h2 class="scene-title">
-                    Happy Birthday
-                </h2>
-
-                <h1 class="script-text birthday-name">
-                    Ucii
-                </h1>
-
-                <p class="scene-description">
-                    Today, the whole world feels a little more magical
-                    because you are in it.
-                </p>
-
-                <button onclick="nextScene(11)">
-                    DISCOVER YOUR GIFT
-                </button>
-
-            </div>
-        </section>
-
-
-        <!-- SCENE 11 -->
-        <section class="scene" id="scene-11">
-            <div class="scene-content">
-
-                <p class="eyebrow">FINAL TREASURE</p>
-
-                <h2 class="scene-title">
-                    A Treasure of Memories
-                </h2>
-
-                <p class="scene-description">
-                    The greatest treasure is not gold,
-                    but the beautiful moments we keep.
-                </p>
-
-                <button onclick="nextScene(12)">
-                    TO THE FINAL HORIZON
-                </button>
-
-            </div>
-        </section>
-
-
-        <!-- SCENE 12 -->
-        <section class="scene" id="scene-12">
-            <div class="scene-content">
-
-                <p class="eyebrow">THE LAST HORIZON</p>
-
-                <h2 class="scene-title">
-                    Every Journey Has A Beginning
-                </h2>
-
-                <p class="scene-description">
-                    But the most beautiful memories
-                    never truly end.
-                </p>
-
-                <p class="script-text">
-                    One Ship. One Journey. One Special Destination.
-                </p>
-
-                <button onclick="restartVoyage()">
-                    SAIL AGAIN
-                </button>
-
-            </div>
-        </section>
-
-    </main>
-
-
-    <!-- VOYAGE PROGRESS -->
-    <div id="voyage-progress">
-
-        <span id="scene-counter">
-            SCENE 1 / 12
-        </span>
-
-        <div id="progress-track">
-            <div id="progress-fill"></div>
         </div>
+
+        <button
+            class="next-button hidden"
+            id="next-2"
+            onclick="nextScene(3)">
+            LANJUTKAN →
+        </button>
 
     </div>
 
+</section>
 
-    <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
+
+<!-- SCENE 3 : BOARDING HARBOR -->
+
+<section class="scene" id="scene-3">
+
+    <div class="scene-content">
+
+        <p class="scene-label">CHAPTER 03 · BOARDING HARBOR</p>
+
+        <h2 class="scene-title">Tiket Perjalanan</h2>
+
+        <p class="scene-description">
+            Sebelum berlayar, ambil tiket perjalananmu
+            terlebih dahulu.
+        </p>
+
+        <div class="boarding-ticket" id="boarding-ticket">
+
+            <p class="ticket-small">ROYAL VOYAGE PASS</p>
+
+            <h2>UCII</h2>
+
+            <div class="ticket-line"></div>
+
+            <div class="ticket-details">
+                <span>DESTINATION</span>
+                <strong>THE SECRET ISLAND</strong>
+
+                <span>PASSENGER</span>
+                <strong>THE SPECIAL ONE</strong>
+            </div>
+
+            <p class="ticket-stamp">ADMIT ONE</p>
+
+        </div>
+
+        <button
+            class="game-button"
+            id="ticket-button"
+            onclick="revealTicket()">
+            AMBIL TIKET
+        </button>
+
+        <button
+            class="next-button hidden"
+            id="next-3"
+            onclick="nextScene(4)">
+            NAIK KAPAL →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SCENE 4 : OPEN OCEAN -->
+
+<section class="scene" id="scene-4">
+
+    <div class="scene-content">
+
+        <p class="scene-label">CHAPTER 04 · OPEN OCEAN</p>
+
+        <h2 class="scene-title">Lautan Terbuka</h2>
+
+        <p class="scene-description">
+            Kapal mulai meninggalkan pelabuhan.
+            Tapi sebelum perjalanan dimulai,
+            kita perlu mengaktifkan lonceng kapal.
+        </p>
+
+        <div class="interactive-object">
+            <div class="game-object" id="ship-bell">🔔</div>
+            <p>Sentuh lonceng kapal!</p>
+        </div>
+
+        <button
+            class="game-button"
+            id="bell-button"
+            onclick="ringBell()">
+            BUNYIKAN LONCENG
+        </button>
+
+        <p id="bell-feedback" class="game-feedback"></p>
+
+        <button
+            class="next-button hidden"
+            id="next-4"
+            onclick="nextScene(5)">
+            LANJUTKAN →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SCENE 5 : MEMORY ISLAND -->
+<!-- TANPA FOTO, DIGANTI EKSPLORASI -->
+
+<section class="scene" id="scene-5">
+
+    <div class="scene-content">
+
+        <p class="scene-label">CHAPTER 05 · MYSTERY ISLAND</p>
+
+        <h2 class="scene-title">Pulau Misterius</h2>
+
+        <p class="scene-description">
+            Sebuah pulau muncul di tengah lautan.
+            Coba temukan tiga benda bercahaya
+            yang tersembunyi di pulau ini.
+        </p>
+
+        <div class="exploration-area">
+
+            <button class="explore-item" onclick="findObject(1)">
+                ✨
+            </button>
+
+            <button class="explore-item" onclick="findObject(2)">
+                🌟
+            </button>
+
+            <button class="explore-item" onclick="findObject(3)">
+                💎
+            </button>
+
+        </div>
+
+        <p id="explore-counter">Benda ditemukan: 0/3</p>
+        <p id="explore-feedback" class="game-feedback"></p>
+
+        <button
+            class="next-button hidden"
+            id="next-5"
+            onclick="nextScene(6)">
+            LANJUTKAN →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SCENE 6 : PEARL LAGOON -->
+
+<section class="scene" id="scene-6">
+
+    <div class="scene-content">
+
+        <p class="scene-label">CHAPTER 06 · PEARL LAGOON</p>
+
+        <h2 class="scene-title">Laguna Mutiara</h2>
+
+        <p class="scene-description">
+            Konon, satu dari tiga mutiara ini
+            menyimpan energi untuk melanjutkan
+            perjalanan. Temukan mutiara yang tepat!
+        </p>
+
+        <div class="pearl-options">
+
+            <button class="pearl-option" onclick="findPearl(1)">
+                <span>🫧</span>
+            </button>
+
+            <button class="pearl-option" onclick="findPearl(2)">
+                <span>🫧</span>
+            </button>
+
+            <button class="pearl-option" onclick="findPearl(3)">
+                <span>🫧</span>
+            </button>
+
+        </div>
+
+        <p id="pearl-result" class="game-feedback"></p>
+
+        <button
+            class="next-button hidden"
+            id="next-6"
+            onclick="nextScene(7)">
+            LANJUTKAN →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SCENE 7 : SUNSET PASSAGE -->
+
+<section class="scene" id="scene-7">
+
+    <div class="scene-content">
+
+        <p class="scene-label">CHAPTER 07 · SUNSET PASSAGE</p>
+
+        <h2 class="scene-title">Jalur Senja</h2>
+
+        <p class="scene-description">
+            Matahari mulai tenggelam.
+            Aktifkan lentera kapal agar perjalanan
+            tetap aman melewati jalur senja.
+        </p>
+
+        <div class="interactive-object">
+            <div id="voyage-lantern" class="game-object">🏮</div>
+        </div>
+
+        <button
+            class="game-button"
+            id="lantern-button"
+            onclick="activateLantern()">
+            NYALAKAN LENTERA
+        </button>
+
+        <p id="lantern-feedback" class="game-feedback"></p>
+
+        <button
+            class="next-button hidden"
+            id="next-7"
+            onclick="nextScene(8)">
+            LANJUTKAN →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SCENE 8 : STARRY SEA -->
+
+<section class="scene" id="scene-8">
+
+    <div class="scene-content">
+
+        <p class="scene-label">CHAPTER 08 · STARRY SEA</p>
+
+        <h2 class="scene-title">Lautan Bintang</h2>
+
+        <p class="scene-description">
+            Bintang-bintang membentuk sebuah pola.
+            Pilih susunan yang sama dengan petunjuk!
+        </p>
+
+        <div class="star-hint">
+            <span>⭐</span>
+            <span>🌙</span>
+            <span>⭐</span>
+        </div>
+
+        <div class="star-options">
+
+            <button onclick="chooseStar(1)">
+                ⭐ ⭐ 🌙
+            </button>
+
+            <button onclick="chooseStar(2)">
+                ⭐ 🌙 ⭐
+            </button>
+
+            <button onclick="chooseStar(3)">
+                🌙 ⭐ ⭐
+            </button>
+
+        </div>
+
+        <p id="star-feedback" class="game-feedback"></p>
+
+        <button
+            class="next-button hidden"
+            id="next-8"
+            onclick="nextScene(9)">
+            LANJUTKAN →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SCENE 9 : MESSAGE BAY -->
+<!-- TANPA PESAN PANJANG, BERUPA TEKA-TEKI BOTOL -->
+
+<section class="scene" id="scene-9">
+
+    <div class="scene-content">
+
+        <p class="scene-label">CHAPTER 09 · MYSTERY BOTTLE</p>
+
+        <h2 class="scene-title">Botol Misterius</h2>
+
+        <p class="scene-description">
+            Tiga botol ditemukan mengapung di laut.
+            Salah satunya berisi petunjuk menuju
+            pulau rahasia. Pilih botol yang tepat!
+        </p>
+
+        <div class="bottle-options">
+
+            <button onclick="chooseBottle(1)">🍾</button>
+            <button onclick="chooseBottle(2)">🍾</button>
+            <button onclick="chooseBottle(3)">🍾</button>
+
+        </div>
+
+        <p id="bottle-feedback" class="game-feedback"></p>
+
+        <button
+            class="next-button hidden"
+            id="next-9"
+            onclick="nextScene(10)">
+            LANJUTKAN →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SCENE 10 : UCII'S SECRET ISLAND -->
+
+<section class="scene" id="scene-10">
+
+    <div class="scene-content">
+
+        <p class="scene-label">CHAPTER 10 · SECRET ISLAND</p>
+
+        <h2 class="scene-title">Pulau Rahasia</h2>
+
+        <p class="scene-description">
+            Akhirnya, pulau yang dicari mulai terlihat.
+            Tapi gerbang terakhir masih terkunci.
+            Temukan kunci yang tersembunyi!
+        </p>
+
+        <div class="hidden-key-area">
+
+            <button onclick="findSecretKey(1)">🌴</button>
+            <button onclick="findSecretKey(2)">🌺</button>
+            <button onclick="findSecretKey(3)">🗝️</button>
+            <button onclick="findSecretKey(4)">🐚</button>
+
+        </div>
+
+        <p id="key-feedback" class="game-feedback"></p>
+
+        <button
+            class="next-button hidden"
+            id="next-10"
+            onclick="nextScene(11)">
+            BUKA GERBANG →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SCENE 11 : FINAL TREASURE -->
+
+<section class="scene" id="scene-11">
+
+    <div class="scene-content">
+
+        <p class="scene-label">CHAPTER 11 · FINAL TREASURE</p>
+
+        <h2 class="scene-title">Harta Karun Terakhir</h2>
+
+        <p class="scene-description">
+            Peti harta karun sudah ditemukan.
+            Untuk membukanya, kumpulkan tiga
+            permata yang tersebar di sekitarnya!
+        </p>
+
+        <div class="treasure-gems">
+
+            <button onclick="collectGem(1)">💎</button>
+            <button onclick="collectGem(2)">💎</button>
+            <button onclick="collectGem(3)">💎</button>
+
+        </div>
+
+        <div class="treasure-chest" id="treasure-chest">
+            🎁
+        </div>
+
+        <p id="gem-counter">Permata: 0/3</p>
+        <p id="treasure-feedback" class="game-feedback"></p>
+
+        <button
+            class="next-button hidden"
+            id="next-11"
+            onclick="nextScene(12)">
+            BUKA HARTA KARUN →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- SCENE 12 : LAST HORIZON -->
+
+<section class="scene" id="scene-12">
+
+    <div class="scene-content">
+
+        <p class="scene-label">CHAPTER 12 · THE LAST HORIZON</p>
+
+        <h1 class="main-title">
+            The End of<br>
+            <span>One Beautiful Voyage</span>
+        </h1>
+
+        <p class="scene-description">
+            Perjalanan telah mencapai ujungnya.
+            Namun setiap petualangan indah
+            akan selalu punya tempat untuk dimulai lagi.
+        </p>
+
+        <div class="ending-decoration">
+            ✨ 🌊 ⛵ 🌙
+        </div>
+
+        <button
+            class="game-button"
+            onclick="restartVoyage()">
+            ULANGI PETUALANGAN
+        </button>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- =================================
+     VOYAGE PROGRESS
+================================= -->
+
+<div id="voyage-progress">
+
+    <div class="progress-information">
+        <span id="scene-counter">SCENE 1 / 12</span>
+        <span id="progress-label">THE VOYAGE</span>
+    </div>
+
+    <div id="progress-track">
+        <div id="progress-fill"></div>
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
 
 </body>
-            </html>
-                    
+    </html>
+    
