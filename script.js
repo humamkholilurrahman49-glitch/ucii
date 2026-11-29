@@ -753,12 +753,16 @@ function restartVoyage() {
 
     // Reset password
     const passwordInput = document.getElementById("passwordInput");
-    passwordInput.value = "";
-    passwordInput.disabled = false;
+    if (passwordInput) {
+        passwordInput.value = "";
+        passwordInput.disabled = false;
+    }
 
-    document.getElementById("passwordError").textContent = "";
+    const passwordError = document.getElementById("passwordError");
+    if (passwordError) passwordError.textContent = "";
 
-    document.querySelector(".password-area button").disabled = false;
+    const passwordBtn = document.querySelector(".password-area button");
+    if (passwordBtn) passwordBtn.disabled = false;
 
     // Reset all next buttons
     document.querySelectorAll(".next-button").forEach(button => {
@@ -766,21 +770,127 @@ function restartVoyage() {
     });
 
     // Reset ticket
-    document.getElementById("boarding-ticket")
-        .classList.remove("opened");
+    const boardingTicket = document.getElementById("boarding-ticket");
+    if (boardingTicket) boardingTicket.classList.remove("opened");
 
-    document.getElementById("ticket-button")
-        .classList.remove("hidden");
+    const ticketButton = document.getElementById("ticket-button");
+    if (ticketButton) ticketButton.classList.remove("hidden");
 
     // Reset bell
     bellActivated = false;
+    const bell = document.getElementById("ship-bell");
+    if (bell) bell.textContent = "🔔"; 
 
-    document.getElementById("bell-button")
-        .classList.remove("hidden");
+    const bellButton = document.getElementById("bell-button");
+    if (bellButton) bellButton.classList.remove("hidden");
 
-    document.getElementById("bell-feedback").textContent = "";
+    const bellFeedback = document.getElementById("bell-feedback");
+    if (bellFeedback) bellFeedback.textContent = "";
 
-    // Reset exploration
+    // Reset exploration (Mystery Island)
     foundObjects = [];
+    document.querySelectorAll(".explore-item").forEach((btn, index) => {
+        btn.classList.remove("found");
+        btn.disabled = false;
+        btn.textContent = `Benda ${index + 1}`; // sesuaikan teks tombol aslimu jika perlu
+    });
 
-    document.querySelecto
+    const exploreCounter = document.getElementById("explore-counter");
+    if (exploreCounter) exploreCounter.textContent = "Benda ditemukan: 0/3";
+
+    const exploreFeedback = document.getElementById("explore-feedback");
+    if (exploreFeedback) exploreFeedback.textContent = "";
+
+    // Reset pearl lagoon
+    pearlFound = false;
+    document.querySelectorAll(".pearl-option").forEach((btn, index) => {
+        btn.classList.remove("found");
+        btn.disabled = false;
+        btn.textContent = `Mutiara ${index + 1}`; // sesuaikan teks tombol aslimu
+    });
+
+    const pearlResult = document.getElementById("pearl-result");
+    if (pearlResult) pearlResult.textContent = "";
+
+    // Reset lantern
+    lanternActivated = false;
+    const lantern = document.getElementById("voyage-lantern");
+    if (lantern) {
+        lantern.textContent = "🏮";
+        lantern.style.filter = "none";
+    }
+
+    const lanternButton = document.getElementById("lantern-button");
+    if (lanternButton) lanternButton.classList.remove("hidden");
+
+    const lanternFeedback = document.getElementById("lantern-feedback");
+    if (lanternFeedback) lanternFeedback.textContent = "";
+
+    // Reset star puzzle
+    starSolved = false;
+    document.querySelectorAll(".star-options button").forEach(btn => {
+        btn.disabled = false;
+    });
+
+    const starFeedback = document.getElementById("star-feedback");
+    if (starFeedback) starFeedback.textContent = "";
+
+    // Reset bottle
+    bottleFound = false;
+    document.querySelectorAll(".bottle-options button").forEach((btn, index) => {
+        btn.disabled = false;
+        btn.textContent = `Botol ${index + 1}`;
+    });
+
+    const bottleFeedback = document.getElementById("bottle-feedback");
+    if (bottleFeedback) bottleFeedback.textContent = "";
+
+    // Reset secret key
+    secretKeyFound = false;
+    document.querySelectorAll(".hidden-key-area button").forEach((btn, index) => {
+        btn.disabled = false;
+        btn.textContent = `Area ${index + 1}`;
+    });
+
+    const keyFeedback = document.getElementById("key-feedback");
+    if (keyFeedback) keyFeedback.textContent = "";
+
+    // Reset final treasure & HBD surprise
+    collectedGems = [];
+    treasureOpened = false;
+
+    const gemCounter = document.getElementById("gem-counter");
+    if (gemCounter) {
+        gemCounter.textContent = "Permata: 0/3";
+        gemCounter.classList.remove("hidden");
+    }
+
+    const gemList = document.getElementById("gem-list");
+    if (gemList) {
+        gemList.classList.remove("hidden");
+        gemList.querySelectorAll("button").forEach((btn, index) => {
+            btn.classList.remove("collected");
+            btn.disabled = false;
+            btn.textContent = `Permata ${index + 1}`;
+        });
+    }
+
+    const treasureChest = document.getElementById("treasure-chest");
+    if (treasureChest) {
+        treasureChest.textContent = "🎁";
+        treasureChest.style.cursor = "default";
+        treasureChest.style.animation = "objectFloat 3s ease-in-out infinite";
+    }
+
+    const treasureDesc = document.getElementById("treasure-desc");
+    if (treasureDesc) treasureDesc.classList.remove("hidden");
+
+    const treasureFeedback = document.getElementById("treasure-feedback");
+    if (treasureFeedback) treasureFeedback.textContent = "";
+
+    const hbdWrapper = document.getElementById("hbd-surprise-wrapper");
+    if (hbdWrapper) hbdWrapper.classList.add("hidden");
+
+    // Kembali ke Scene 1
+    sailToScene(1);
+                                                  }
