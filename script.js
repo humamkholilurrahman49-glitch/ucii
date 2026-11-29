@@ -1,4 +1,3 @@
-
 /* =========================================
    THE SECRET VOYAGE OF UCII
    INTERACTIVE GAME SYSTEM
@@ -567,26 +566,24 @@ function findSecretKey(number) {
 
 
 // =========================================
-// 17. FINAL TREASURE
+// 17. FINAL TREASURE & BIRTHDAY SURPRISE / GALLERY
 // =========================================
 
 let collectedGems = [];
+let treasureOpened = false;
 
-function collectGem(number) {
+function collectGem(number, btnElement) {
 
     if (collectedGems.includes(number)) return;
 
     collectedGems.push(number);
 
-    const buttons = document.querySelectorAll(
-        ".treasure-gems button"
-    );
-
-    const button = buttons[number - 1];
-
-    button.classList.add("collected");
-    button.disabled = true;
-    button.textContent = "✓";
+    // Jika dipanggil dari tombol permata biasa
+    if (btnElement) {
+        btnElement.classList.add("collected");
+        btnElement.disabled = true;
+        btnElement.textContent = "✓";
+    }
 
     document.getElementById("gem-counter").textContent =
         `Permata: ${collectedGems.length}/3`;
@@ -596,17 +593,118 @@ function collectGem(number) {
     feedback.textContent = "Satu permata berhasil dikumpulkan!";
 
     if (collectedGems.length === 3) {
-
-        document.getElementById("treasure-chest").textContent = "👑";
-
         feedback.textContent =
-            "LUAR BIASA! Semua permata terkumpul. Harta karun terbuka!";
-
-        setTimeout(() => {
-            document.getElementById("next-11")
-                .classList.remove("hidden");
-        }, 1300);
+            "Luar biasa! Semua permata terkumpul. Klik peti harta karun 🎁 untuk membuka kejutan!";
+        
+        // Buat peti bisa diklik untuk membuka surat & galeri
+        const chest = document.getElementById("treasure-chest");
+        chest.style.cursor = "pointer";
     }
+}
+
+// Fungsi khusus membuka peti harta karun dan menampilkan surprise HBD + Galeri Foto
+function openTreasureChest() {
+    if (collectedGems.length < 3) {
+        const chest = document.getElementById("treasure-chest");
+        chest.style.animation = "shake 0.4s ease";
+        setTimeout(() => chest.style.animation = "objectFloat 3s ease-in-out infinite", 400);
+        document.getElementById("treasure-feedback").textContent = "Kumpulkan 3 permata terlebih dahulu untuk membuka peti!";
+        return;
+    }
+
+    if (!treasureOpened) {
+        treasureOpened = true;
+        document.getElementById("treasure-chest").textContent = "✨👑✨";
+        document.getElementById("treasure-desc").classList.add("hidden");
+        document.getElementById("gem-list").classList.add("hidden");
+        document.getElementById("gem-counter").classList.add("hidden");
+        document.getElementById("treasure-feedback").textContent = "Harta karun rahasia terbuka!";
+        
+        // Tampilkan kartu ucapan HBD & galeri foto
+        document.getElementById("hbd-surprise-wrapper").classList.remove("hidden");
+        document.getElementById("next-11").classList.remove("hidden");
+        
+        renderSavedVoyagePhotos();
+    }
+}
+
+
+// --- FUNGSI GALERI FOTO (LOCALSTORAGE) ---
+function previewFileName() {
+    const input = document.getElementById("photoInput");
+    const label = document.getElementById("selected-file-label");
+    if (input.files && input.files[0]) {
+        label.textContent = "Terpilih: " + input.files[0].name;
+    }
+}
+
+function addVoyagePhoto() {
+    const fileInput = document.getElementById("photoInput");
+    const captionInput = document.getElementById("captionInput");
+    const file = fileInput.files[0];
+    const caption = captionInput.value.trim() || "Kenangan Indah ✨";
+
+    if (!file) {
+        alert("Pilih foto terlebih dahulu ya, Kapten!");
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const photoData = {
+            id: Date.now(),
+            src: e.target.result,
+            caption: caption
+        };
+
+        const photos = JSON.parse(localStorage.getItem("ucii_voyage_gallery")) || [];
+        photos.push(photoData);
+
+        try {
+            localStorage.setItem("ucii_voyage_gallery", JSON.stringify(photos));
+            appendPhotoCard(photoData);
+
+            // Reset input
+            fileInput.value = "";
+            captionInput.value = "";
+            document.getElementById("selected-file-label").textContent = "Foto berhasil disimpan!";
+        } catch (err) {
+            alert("Ukuran file foto terlalu besar untuk memori browser. Gunakan foto yang lebih kecil ya!");
+        }
+    };
+    reader.readAsDataURL(file);
+}
+
+function appendPhotoCard(photo) {
+    const grid = document.getElementById("voyagePhotoGrid");
+    const card = document.createElement("div");
+    card.className = "voyage-polaroid";
+    card.setAttribute("data-id", photo.id);
+
+    card.innerHTML = `
+        <button class="btn-delete-photo" onclick="removeVoyagePhoto(${photo.id})" title="Hapus">×</button>
+        <img src="${photo.src}" alt="Memory">
+        <p>${photo.caption}</p>
+    `;
+
+    grid.appendChild(card);
+}
+
+function renderSavedVoyagePhotos() {
+    const photos = JSON.parse(localStorage.getItem("ucii_voyage_gallery")) || [];
+    const grid = document.getElementById("voyagePhotoGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    photos.forEach(photo => appendPhotoCard(photo));
+}
+
+function removeVoyagePhoto(id) {
+    let photos = JSON.parse(localStorage.getItem("ucii_voyage_gallery")) || [];
+    photos = photos.filter(p => p.id !== id);
+    localStorage.setItem("ucii_voyage_gallery", JSON.stringify(photos));
+
+    const el = document.querySelector(`.voyage-polaroid[data-id="${id}"]`);
+    if (el) el.remove();
 }
 
 
@@ -685,116 +783,4 @@ function restartVoyage() {
     // Reset exploration
     foundObjects = [];
 
-    document.querySelectorAll(".explore-item").forEach((button, index) => {
-        button.classList.remove("found");
-        button.disabled = false;
-
-        button.textContent = ["✨", "🌟", "💎"][index];
-    });
-
-    document.getElementById("explore-counter").textContent =
-        "Benda ditemukan: 0/3";
-
-    document.getElementById("explore-feedback").textContent = "";
-
-    // Reset pearl
-    pearlFound = false;
-
-    document.querySelectorAll(".pearl-option").forEach(button => {
-        button.classList.remove("found");
-        button.disabled = false;
-        button.innerHTML = "<span>🫧</span>";
-    });
-
-    document.getElementById("pearl-result").textContent = "";
-
-    // Reset lantern
-    lanternActivated = false;
-
-    document.getElementById("lantern-button")
-        .classList.remove("hidden");
-
-    document.getElementById("lantern-feedback").textContent = "";
-
-    // Reset stars
-    starSolved = false;
-
-    document.querySelectorAll(".star-options button")
-        .forEach(button => button.disabled = false);
-
-    document.getElementById("star-feedback").textContent = "";
-
-    // Reset bottle
-    bottleFound = false;
-
-    document.querySelectorAll(".bottle-options button")
-        .forEach(button => {
-            button.disabled = false;
-            button.textContent = "🍾";
-        });
-
-    document.getElementById("bottle-feedback").textContent = "";
-
-    // Reset key
-    secretKeyFound = false;
-
-    document.querySelectorAll(".hidden-key-area button")
-        .forEach((button, index) => {
-            button.disabled = false;
-            button.textContent = ["🌴", "🌺", "🗝️", "🐚"][index];
-        });
-
-    document.getElementById("key-feedback").textContent = "";
-
-    // Reset treasure
-    collectedGems = [];
-
-    document.querySelectorAll(".treasure-gems button")
-        .forEach(button => {
-            button.disabled = false;
-            button.classList.remove("collected");
-            button.textContent = "💎";
-        });
-
-    document.getElementById("gem-counter").textContent =
-        "Permata: 0/3";
-
-    document.getElementById("treasure-chest").textContent = "🎁";
-
-    document.getElementById("treasure-feedback").textContent = "";
-
-    // Reset loading and scene
-    document.getElementById("start-button")
-        .classList.remove("hidden");
-
-    document.querySelector(".small-hint").textContent =
-        "Semua sudah siap. Saatnya berlayar!";
-
-    showScene(1);
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-}
-
-
-// =========================================
-// 20. INITIALIZE GAME
-// =========================================
-
-document.addEventListener("DOMContentLoaded", function() {
-
-    showScene(1);
-
-    if (backgroundMusic) {
-        backgroundMusic.volume = 0.45;
-    }
-
-    if (musicButton) {
-        musicButton.textContent = "MUSIC: OFF";
-    }
-
-    startLoading();
-
-});
+    document.querySelecto
