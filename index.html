@@ -4,63 +4,153 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>THE SECRET VOYAGE OF UCII</title>
-
-  <!-- CONNECT CSS -->
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    #welcome,
+    #secretGate,
+    #wrongPassword,
+    #nextScene {
+      display: none;
+    }
+
+    .scene {
+      margin: 35px auto 0;
+      max-width: 500px;
+      padding: 25px;
+      color: #f8e7bd;
+      text-align: center;
+      background: rgba(5, 20, 48, 0.85);
+      border: 1px solid #c9a45c;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(201, 164, 92, 0.15);
+    }
+
+    .scene h2 {
+      color: #e5c27b;
+      letter-spacing: 2px;
+    }
+
+    .scene input {
+      width: 85%;
+      max-width: 280px;
+      padding: 13px;
+      margin: 12px 0;
+      border: 1px solid #c9a45c;
+      border-radius: 8px;
+      background: #10284b;
+      color: white;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .scene button {
+      margin-top: 10px;
+    }
+
+    #wrongPassword {
+      color: #ffaaaa;
+      margin-top: 12px;
+    }
+  </style>
 </head>
 
 <body>
-
-  <!-- SCENE 01: LOADING HARBOR -->
   <main class="hero">
 
     <div class="stars">✦ ✧ ✦</div>
 
-    <h1>
-      THE SECRET<br>
-      VOYAGE OF UCII
-    </h1>
+    <h1>THE SECRET<br>VOYAGE OF UCII</h1>
 
-    <p class="subtitle">
-      A JOURNEY MADE JUST FOR YOU
-    </p>
+    <p class="subtitle">A JOURNEY MADE JUST FOR YOU</p>
 
-    <!-- FANTASY SAILOR SHIP -->
     <img
       class="ship"
       src="assets/images/0afbf867-79dd-4cbe-b620-b4103ed8edb8.png"
       alt="Fantasy Sailor Ship"
     >
 
-    <!-- START BUTTON -->
-    <button onclick="startVoyage()">
-      BEGIN THE VOYAGE
-    </button>
+    <button onclick="startVoyage()">BEGIN THE VOYAGE</button>
 
-    <!-- WELCOME MESSAGE -->
-    <p id="welcome">
-      Welcome aboard, Ucii.<br>
-      A special journey is waiting for you.<br>
-      Are you ready to discover it?
-    </p>
+    <section id="welcome" class="scene">
+      <h2>WELCOME ABOARD</h2>
+      <p>Welcome aboard, Ucii.</p>
+      <p>A special journey is waiting for you.</p>
+      <p>But before we begin, there's a little secret...</p>
+      <button onclick="openGate()">CONTINUE</button>
+    </section>
+
+    <section id="secretGate" class="scene">
+      <h2>THE SECRET GATE</h2>
+      <p>Every voyage has a secret key.</p>
+      <p>Only the chosen traveler can enter.</p>
+
+      <input
+        type="password"
+        id="passwordInput"
+        placeholder="Enter the secret password"
+      >
+
+      <br>
+
+      <button onclick="checkPassword()">UNLOCK THE GATE</button>
+
+      <p id="wrongPassword">
+        Incorrect password. Try again, traveler.
+      </p>
+    </section>
+
+    <section id="nextScene" class="scene">
+      <h2>THE GATE IS OPEN!</h2>
+      <p>Well done, Ucii.</p>
+      <p>Your secret voyage is officially beginning.</p>
+      <p>More mysteries are waiting beyond the horizon...</p>
+    </section>
 
   </main>
 
-  <!-- JAVASCRIPT -->
   <script>
     function startVoyage() {
-      const welcome = document.getElementById("welcome");
+      document.getElementById("welcome").style.display = "block";
 
-      welcome.style.display = "block";
-
-      welcome.scrollIntoView({
+      document.getElementById("welcome").scrollIntoView({
         behavior: "smooth",
         block: "center"
       });
     }
-  </script>
 
+    function openGate() {
+      document.getElementById("secretGate").style.display = "block";
+
+      document.getElementById("secretGate").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+
+    function checkPassword() {
+      const password = document.getElementById("passwordInput").value;
+
+      if (password.toLowerCase() === "ucii") {
+        document.getElementById("wrongPassword").style.display = "none";
+        document.getElementById("nextScene").style.display = "block";
+
+        document.getElementById("nextScene").scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      } else {
+        document.getElementById("wrongPassword").style.display = "block";
+      }
+    }
+
+    document.getElementById("passwordInput").addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        checkPassword();
+      }
+    });
+  </script>
 </body>
-</html>
+        </html>
+        
