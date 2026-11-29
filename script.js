@@ -22,6 +22,8 @@ function startLoading() {
     const progress = document.getElementById("loading-progress");
     const percent = document.getElementById("loading-percent");
 
+    if (!loadingScreen || !progress || !percent) return;
+
     let value = 0;
 
     const loadingInterval = setInterval(() => {
@@ -38,11 +40,13 @@ function startLoading() {
                 loadingScreen.classList.add("finished");
 
                 setTimeout(() => {
-                    document.getElementById("start-button")
-                        .classList.remove("hidden");
+                    const startButton = document.getElementById("start-button");
+                    if (startButton) startButton.classList.remove("hidden");
                     
-                    document.querySelector(".small-hint").textContent =
-                        "Semua sudah siap. Saatnya berlayar!";
+                    const smallHint = document.querySelector(".small-hint");
+                    if (smallHint) {
+                        smallHint.textContent = "Semua sudah siap. Saatnya berlayar!";
+                    }
                 }, 900);
 
             }, 700);
@@ -61,6 +65,7 @@ function startLoading() {
 // =========================================
 
 function updateTime(sceneNumber) {
+    if (!world) return;
 
     world.classList.remove(
         "time-morning",
@@ -86,14 +91,14 @@ function updateTime(sceneNumber) {
 // =========================================
 
 function updateProgress(sceneNumber) {
-
     const counter = document.getElementById("scene-counter");
     const fill = document.getElementById("progress-fill");
 
-    counter.textContent = `SCENE ${sceneNumber} / 12`;
-
-    const percentage = (sceneNumber / 12) * 100;
-    fill.style.width = percentage + "%";
+    if (counter) counter.textContent = `SCENE ${sceneNumber} / 12`;
+    if (fill) {
+        const percentage = (sceneNumber / 12) * 100;
+        fill.style.width = percentage + "%";
+    }
 }
 
 
@@ -102,19 +107,14 @@ function updateProgress(sceneNumber) {
 // =========================================
 
 function showScene(sceneNumber) {
-
     document.querySelectorAll(".scene").forEach(scene => {
         scene.classList.remove("active");
     });
 
-    const targetScene = document.getElementById(
-        `scene-${sceneNumber}`
-    );
-
+    const targetScene = document.getElementById(`scene-${sceneNumber}`);
     if (!targetScene) return;
 
     targetScene.classList.add("active");
-
     currentScene = sceneNumber;
 
     updateTime(sceneNumber);
@@ -127,8 +127,7 @@ function showScene(sceneNumber) {
 // =========================================
 
 async function sailToScene(sceneNumber) {
-
-    if (isTransitioning) return;
+    if (isTransitioning || !shipStage) return;
 
     isTransitioning = true;
 
@@ -146,7 +145,6 @@ async function sailToScene(sceneNumber) {
         );
 
         await exitAnimation.finished;
-
         showScene(sceneNumber);
 
         const enterAnimation = shipStage.animate(
@@ -162,6 +160,8 @@ async function sailToScene(sceneNumber) {
         );
 
         await enterAnimation.finished;
+        enterAnimation.cancel();
+        shipStage.style.transform = "translateX(0)";
 
     } catch (error) {
         showScene(sceneNumber);
@@ -176,16 +176,14 @@ async function sailToScene(sceneNumber) {
 // =========================================
 
 function startVoyage() {
-
     if (isTransitioning) return;
 
-    // Musik mulai setelah interaksi pemain.
     if (backgroundMusic && !musicPlaying) {
         backgroundMusic.volume = 0.45;
 
         backgroundMusic.play().then(() => {
             musicPlaying = true;
-            musicButton.textContent = "MUSIC: ON";
+            if (musicButton) musicButton.textContent = "MUSIC: ON";
         }).catch(() => {
             musicPlaying = false;
         });
@@ -200,11 +198,8 @@ function startVoyage() {
 // =========================================
 
 function nextScene(sceneNumber) {
-
     if (isTransitioning) return;
-
     if (sceneNumber < 1 || sceneNumber > 12) return;
-
     sailToScene(sceneNumber);
 }
 
@@ -222,51 +217,43 @@ const funnyErrors = [
 ];
 
 function checkPassword() {
-
     const input = document.getElementById("passwordInput");
     const error = document.getElementById("passwordError");
     const nextButton = document.getElementById("next-2");
 
+    if (!input || !error) return;
+
     const password = input.value.trim().toLowerCase();
 
     if (password === "ucii") {
-
         error.textContent = "Yeay! Gerbang rahasia berhasil dibuka! ✨";
-
         input.disabled = true;
 
-        document.querySelector(".password-area button").disabled = true;
+        const passwordBtn = document.querySelector(".password-area button");
+        if (passwordBtn) passwordBtn.disabled = true;
 
-        nextButton.classList.remove("hidden");
-
+        if (nextButton) nextButton.classList.remove("hidden");
     } else {
-
         const randomMessage = funnyErrors[
             Math.floor(Math.random() * funnyErrors.length)
         ];
 
         error.textContent = randomMessage;
-
         input.value = "";
         input.style.animation = "none";
-
         void input.offsetWidth;
-
         input.style.animation = "shake 0.4s ease";
     }
 }
 
-
-// Bisa tekan Enter untuk mengecek password.
-
-document.getElementById("passwordInput")
-    .addEventListener("keydown", function(event) {
-
+const passwordInputEl = document.getElementById("passwordInput");
+if (passwordInputEl) {
+    passwordInputEl.addEventListener("keydown", function(event) {
         if (event.key === "Enter") {
             checkPassword();
         }
-
     });
+}
 
 
 // =========================================
@@ -274,16 +261,13 @@ document.getElementById("passwordInput")
 // =========================================
 
 function revealTicket() {
-
     const ticket = document.getElementById("boarding-ticket");
     const button = document.getElementById("ticket-button");
     const next = document.getElementById("next-3");
 
-    ticket.classList.add("opened");
-
-    button.classList.add("hidden");
-
-    next.classList.remove("hidden");
+    if (ticket) ticket.classList.add("opened");
+    if (button) button.classList.add("hidden");
+    if (next) next.classList.remove("hidden");
 }
 
 
@@ -294,9 +278,7 @@ function revealTicket() {
 let bellActivated = false;
 
 function ringBell() {
-
     if (bellActivated) return;
-
     bellActivated = true;
 
     const bell = document.getElementById("ship-bell");
@@ -304,29 +286,28 @@ function ringBell() {
     const feedback = document.getElementById("bell-feedback");
     const next = document.getElementById("next-4");
 
-    bell.textContent = "🔔";
+    if (bell) {
+        bell.textContent = "🔔";
+        bell.animate(
+            [
+                { transform: "rotate(0deg)" },
+                { transform: "rotate(25deg)" },
+                { transform: "rotate(-25deg)" },
+                { transform: "rotate(15deg)" },
+                { transform: "rotate(0deg)" }
+            ],
+            {
+                duration: 700,
+                easing: "ease-in-out"
+            }
+        );
+    }
 
-    bell.animate(
-        [
-            { transform: "rotate(0deg)" },
-            { transform: "rotate(25deg)" },
-            { transform: "rotate(-25deg)" },
-            { transform: "rotate(15deg)" },
-            { transform: "rotate(0deg)" }
-        ],
-        {
-            duration: 700,
-            easing: "ease-in-out"
-        }
-    );
-
-    feedback.textContent =
-        "TENG! Semua awak kapal sudah siap berlayar! ⚓";
-
-    button.classList.add("hidden");
+    if (feedback) feedback.textContent = "TENG! Semua awak kapal sudah siap berlayar! ⚓";
+    if (button) button.classList.add("hidden");
 
     setTimeout(() => {
-        next.classList.remove("hidden");
+        if (next) next.classList.remove("hidden");
     }, 1200);
 }
 
@@ -338,7 +319,6 @@ function ringBell() {
 let foundObjects = [];
 
 function findObject(number) {
-
     if (foundObjects.includes(number)) return;
 
     foundObjects.push(number);
@@ -346,24 +326,24 @@ function findObject(number) {
     const buttons = document.querySelectorAll(".explore-item");
     const button = buttons[number - 1];
 
-    button.classList.add("found");
-    button.disabled = true;
-    button.textContent = "✓";
+    if (button) {
+        button.classList.add("found");
+        button.disabled = true;
+        button.textContent = "✓";
+    }
 
-    document.getElementById("explore-counter").textContent =
-        `Benda ditemukan: ${foundObjects.length}/3`;
+    const exploreCounter = document.getElementById("explore-counter");
+    if (exploreCounter) {
+        exploreCounter.textContent = `Benda ditemukan: ${foundObjects.length}/3`;
+    }
 
     const feedback = document.getElementById("explore-feedback");
-
-    feedback.textContent = "Satu benda berhasil ditemukan! ✨";
+    if (feedback) feedback.textContent = "Satu benda berhasil ditemukan! ✨";
 
     if (foundObjects.length === 3) {
-
-        feedback.textContent =
-            "Hebat! Semua benda rahasia berhasil ditemukan!";
-
-        document.getElementById("next-5")
-            .classList.remove("hidden");
+        if (feedback) feedback.textContent = "Hebat! Semua benda rahasia berhasil ditemukan!";
+        const next5 = document.getElementById("next-5");
+        if (next5) next5.classList.remove("hidden");
     }
 }
 
@@ -375,37 +355,32 @@ function findObject(number) {
 let pearlFound = false;
 
 function findPearl(number) {
-
     if (pearlFound) return;
 
     const result = document.getElementById("pearl-result");
+    const buttons = document.querySelectorAll(".pearl-option");
 
     if (number === 2) {
-
         pearlFound = true;
+        if (result) result.textContent = "YEAY! Kamu menemukan mutiara ajaib! 💎";
 
-        result.textContent =
-            "YEAY! Kamu menemukan mutiara ajaib! 💎";
-
-        const buttons = document.querySelectorAll(".pearl-option");
-
-        buttons[1].classList.add("found");
-        buttons[1].disabled = true;
-        buttons[1].innerHTML = "💎";
+        if (buttons[1]) {
+            buttons[1].classList.add("found");
+            buttons[1].disabled = true;
+            buttons[1].innerHTML = "💎";
+        }
 
         buttons.forEach((button, index) => {
             if (index !== 1) button.disabled = true;
         });
 
         setTimeout(() => {
-            document.getElementById("next-6")
-                .classList.remove("hidden");
+            const next6 = document.getElementById("next-6");
+            if (next6) next6.classList.remove("hidden");
         }, 1200);
 
     } else {
-
-        result.textContent =
-            "Belum tepat, Kapten! Coba mutiara yang lain 😁";
+        if (result) result.textContent = "Belum tepat, Kapten! Coba mutiara yang lain 😁";
     }
 }
 
@@ -417,27 +392,24 @@ function findPearl(number) {
 let lanternActivated = false;
 
 function activateLantern() {
-
     if (lanternActivated) return;
-
     lanternActivated = true;
 
     const lantern = document.getElementById("voyage-lantern");
     const button = document.getElementById("lantern-button");
     const feedback = document.getElementById("lantern-feedback");
 
-    lantern.textContent = "🏮";
-    lantern.style.filter =
-        "drop-shadow(0 0 35px #ffd77c)";
+    if (lantern) {
+        lantern.textContent = "🏮";
+        lantern.style.filter = "drop-shadow(0 0 35px #ffd77c)";
+    }
 
-    feedback.textContent =
-        "Lentera menyala! Jalur senja kini terlihat terang.";
-
-    button.classList.add("hidden");
+    if (feedback) feedback.textContent = "Lentera menyala! Jalur senja kini terlihat terang.";
+    if (button) button.classList.add("hidden");
 
     setTimeout(() => {
-        document.getElementById("next-7")
-            .classList.remove("hidden");
+        const next7 = document.getElementById("next-7");
+        if (next7) next7.classList.remove("hidden");
     }, 1200);
 }
 
@@ -449,30 +421,25 @@ function activateLantern() {
 let starSolved = false;
 
 function chooseStar(number) {
-
     if (starSolved) return;
 
     const feedback = document.getElementById("star-feedback");
 
     if (number === 2) {
-
         starSolved = true;
+        if (feedback) feedback.textContent = "Benar! Kamu berhasil membaca pola bintang! ⭐";
 
-        feedback.textContent =
-            "Benar! Kamu berhasil membaca pola bintang! ⭐";
-
-        document.querySelectorAll(".star-options button")
-            .forEach(button => button.disabled = true);
+        document.querySelectorAll(".star-options button").forEach(button => {
+            button.disabled = true;
+        });
 
         setTimeout(() => {
-            document.getElementById("next-8")
-                .classList.remove("hidden");
+            const next8 = document.getElementById("next-8");
+            if (next8) next8.classList.remove("hidden");
         }, 1200);
 
     } else {
-
-        feedback.textContent =
-            "Belum cocok. Perhatikan pola bintangnya lagi!";
+        if (feedback) feedback.textContent = "Belum cocok. Perhatikan pola bintangnya lagi!";
     }
 }
 
@@ -484,39 +451,29 @@ function chooseStar(number) {
 let bottleFound = false;
 
 function chooseBottle(number) {
-
     if (bottleFound) return;
 
     const feedback = document.getElementById("bottle-feedback");
 
     if (number === 3) {
-
         bottleFound = true;
+        if (feedback) feedback.textContent = "Tepat! Botol ini berisi petunjuk menuju pulau rahasia!";
 
-        feedback.textContent =
-            "Tepat! Botol ini berisi petunjuk menuju pulau rahasia!";
-
-        const buttons = document.querySelectorAll(
-            ".bottle-options button"
-        );
-
+        const buttons = document.querySelectorAll(".bottle-options button");
         buttons.forEach((button, index) => {
             button.disabled = true;
-
             if (index === 2) {
                 button.textContent = "✨";
             }
         });
 
         setTimeout(() => {
-            document.getElementById("next-9")
-                .classList.remove("hidden");
+            const next9 = document.getElementById("next-9");
+            if (next9) next9.classList.remove("hidden");
         }, 1200);
 
     } else {
-
-        feedback.textContent =
-            "Bukan yang itu, Kapten. Coba botol lainnya!";
+        if (feedback) feedback.textContent = "Bukan yang itu, Kapten. Coba botol lainnya!";
     }
 }
 
@@ -528,39 +485,29 @@ function chooseBottle(number) {
 let secretKeyFound = false;
 
 function findSecretKey(number) {
-
     if (secretKeyFound) return;
 
     const feedback = document.getElementById("key-feedback");
 
     if (number === 3) {
-
         secretKeyFound = true;
+        if (feedback) feedback.textContent = "KUNCI DITEMUKAN! Gerbang rahasia siap dibuka! 🗝️";
 
-        feedback.textContent =
-            "KUNCI DITEMUKAN! Gerbang rahasia siap dibuka! 🗝️";
-
-        const buttons = document.querySelectorAll(
-            ".hidden-key-area button"
-        );
-
+        const buttons = document.querySelectorAll(".hidden-key-area button");
         buttons.forEach((button, index) => {
             button.disabled = true;
-
             if (index === 2) {
                 button.textContent = "✨";
             }
         });
 
         setTimeout(() => {
-            document.getElementById("next-10")
-                .classList.remove("hidden");
+            const next10 = document.getElementById("next-10");
+            if (next10) next10.classList.remove("hidden");
         }, 1200);
 
     } else {
-
-        feedback.textContent =
-            "Belum ketemu. Coba periksa benda yang lain!";
+        if (feedback) feedback.textContent = "Belum ketemu. Coba periksa benda yang lain!";
     }
 }
 
@@ -573,56 +520,66 @@ let collectedGems = [];
 let treasureOpened = false;
 
 function collectGem(number, btnElement) {
-
     if (collectedGems.includes(number)) return;
 
     collectedGems.push(number);
 
-    // Jika dipanggil dari tombol permata biasa
     if (btnElement) {
         btnElement.classList.add("collected");
         btnElement.disabled = true;
         btnElement.textContent = "✓";
     }
 
-    document.getElementById("gem-counter").textContent =
-        `Permata: ${collectedGems.length}/3`;
+    const gemCounter = document.getElementById("gem-counter");
+    if (gemCounter) gemCounter.textContent = `Permata: ${collectedGems.length}/3`;
 
     const feedback = document.getElementById("treasure-feedback");
-
-    feedback.textContent = "Satu permata berhasil dikumpulkan!";
+    if (feedback) feedback.textContent = "Satu permata berhasil dikumpulkan!";
 
     if (collectedGems.length === 3) {
-        feedback.textContent =
-            "Luar biasa! Semua permata terkumpul. Klik peti harta karun 🎁 untuk membuka kejutan!";
+        if (feedback) {
+            feedback.textContent = "Luar biasa! Semua permata terkumpul. Klik peti harta karun 🎁 untuk membuka kejutan!";
+        }
         
-        // Buat peti bisa diklik untuk membuka surat & galeri
         const chest = document.getElementById("treasure-chest");
-        chest.style.cursor = "pointer";
+        if (chest) chest.style.cursor = "pointer";
     }
 }
 
-// Fungsi khusus membuka peti harta karun dan menampilkan surprise HBD + Galeri Foto
 function openTreasureChest() {
     if (collectedGems.length < 3) {
         const chest = document.getElementById("treasure-chest");
-        chest.style.animation = "shake 0.4s ease";
-        setTimeout(() => chest.style.animation = "objectFloat 3s ease-in-out infinite", 400);
-        document.getElementById("treasure-feedback").textContent = "Kumpulkan 3 permata terlebih dahulu untuk membuka peti!";
+        if (chest) {
+            chest.style.animation = "shake 0.4s ease";
+            setTimeout(() => chest.style.animation = "objectFloat 3s ease-in-out infinite", 400);
+        }
+        const feedback = document.getElementById("treasure-feedback");
+        if (feedback) feedback.textContent = "Kumpulkan 3 permata terlebih dahulu untuk membuka peti!";
         return;
     }
 
     if (!treasureOpened) {
         treasureOpened = true;
-        document.getElementById("treasure-chest").textContent = "✨👑✨";
-        document.getElementById("treasure-desc").classList.add("hidden");
-        document.getElementById("gem-list").classList.add("hidden");
-        document.getElementById("gem-counter").classList.add("hidden");
-        document.getElementById("treasure-feedback").textContent = "Harta karun rahasia terbuka!";
+        const chest = document.getElementById("treasure-chest");
+        if (chest) chest.textContent = "✨👑✨";
+
+        const treasureDesc = document.getElementById("treasure-desc");
+        if (treasureDesc) treasureDesc.classList.add("hidden");
+
+        const gemList = document.getElementById("gem-list");
+        if (gemList) gemList.classList.add("hidden");
+
+        const gemCounter = document.getElementById("gem-counter");
+        if (gemCounter) gemCounter.classList.add("hidden");
+
+        const feedback = document.getElementById("treasure-feedback");
+        if (feedback) feedback.textContent = "Harta karun rahasia terbuka!";
         
-        // Tampilkan kartu ucapan HBD & galeri foto
-        document.getElementById("hbd-surprise-wrapper").classList.remove("hidden");
-        document.getElementById("next-11").classList.remove("hidden");
+        const hbdWrapper = document.getElementById("hbd-surprise-wrapper");
+        if (hbdWrapper) hbdWrapper.classList.remove("hidden");
+
+        const next11 = document.getElementById("next-11");
+        if (next11) next11.classList.remove("hidden");
         
         renderSavedVoyagePhotos();
     }
@@ -633,7 +590,7 @@ function openTreasureChest() {
 function previewFileName() {
     const input = document.getElementById("photoInput");
     const label = document.getElementById("selected-file-label");
-    if (input.files && input.files[0]) {
+    if (input && input.files && input.files[0] && label) {
         label.textContent = "Terpilih: " + input.files[0].name;
     }
 }
@@ -641,6 +598,8 @@ function previewFileName() {
 function addVoyagePhoto() {
     const fileInput = document.getElementById("photoInput");
     const captionInput = document.getElementById("captionInput");
+    if (!fileInput || !captionInput) return;
+
     const file = fileInput.files[0];
     const caption = captionInput.value.trim() || "Kenangan Indah ✨";
 
@@ -657,17 +616,16 @@ function addVoyagePhoto() {
             caption: caption
         };
 
-        const photos = JSON.parse(localStorage.getItem("ucii_voyage_gallery")) || [];
-        photos.push(photoData);
-
         try {
+            const photos = JSON.parse(localStorage.getItem("ucii_voyage_gallery")) || [];
+            photos.push(photoData);
             localStorage.setItem("ucii_voyage_gallery", JSON.stringify(photos));
             appendPhotoCard(photoData);
 
-            // Reset input
             fileInput.value = "";
             captionInput.value = "";
-            document.getElementById("selected-file-label").textContent = "Foto berhasil disimpan!";
+            const label = document.getElementById("selected-file-label");
+            if (label) label.textContent = "Foto berhasil disimpan!";
         } catch (err) {
             alert("Ukuran file foto terlalu besar untuk memori browser. Gunakan foto yang lebih kecil ya!");
         }
@@ -677,6 +635,8 @@ function addVoyagePhoto() {
 
 function appendPhotoCard(photo) {
     const grid = document.getElementById("voyagePhotoGrid");
+    if (!grid) return;
+
     const card = document.createElement("div");
     card.className = "voyage-polaroid";
     card.setAttribute("data-id", photo.id);
@@ -713,184 +673,14 @@ function removeVoyagePhoto(id) {
 // =========================================
 
 async function toggleMusic() {
-
     if (!backgroundMusic || !musicButton) return;
 
     if (musicPlaying) {
-
         backgroundMusic.pause();
         musicPlaying = false;
         musicButton.textContent = "MUSIC: OFF";
-
     } else {
-
         try {
-
             await backgroundMusic.play();
-
             musicPlaying = true;
             musicButton.textContent = "MUSIC: ON";
-
-        } catch (error) {
-
-            musicButton.textContent = "MUSIC ERROR";
-
-            setTimeout(() => {
-                musicButton.textContent = "MUSIC: OFF";
-            }, 1800);
-        }
-    }
-}
-
-
-// =========================================
-// 19. RESTART GAME
-// =========================================
-
-function restartVoyage() {
-
-    if (isTransitioning) return;
-
-    // Reset password
-    const passwordInput = document.getElementById("passwordInput");
-    if (passwordInput) {
-        passwordInput.value = "";
-        passwordInput.disabled = false;
-    }
-
-    const passwordError = document.getElementById("passwordError");
-    if (passwordError) passwordError.textContent = "";
-
-    const passwordBtn = document.querySelector(".password-area button");
-    if (passwordBtn) passwordBtn.disabled = false;
-
-    // Reset all next buttons
-    document.querySelectorAll(".next-button").forEach(button => {
-        button.classList.add("hidden");
-    });
-
-    // Reset ticket
-    const boardingTicket = document.getElementById("boarding-ticket");
-    if (boardingTicket) boardingTicket.classList.remove("opened");
-
-    const ticketButton = document.getElementById("ticket-button");
-    if (ticketButton) ticketButton.classList.remove("hidden");
-
-    // Reset bell
-    bellActivated = false;
-    const bell = document.getElementById("ship-bell");
-    if (bell) bell.textContent = "🔔"; 
-
-    const bellButton = document.getElementById("bell-button");
-    if (bellButton) bellButton.classList.remove("hidden");
-
-    const bellFeedback = document.getElementById("bell-feedback");
-    if (bellFeedback) bellFeedback.textContent = "";
-
-    // Reset exploration (Mystery Island)
-    foundObjects = [];
-    document.querySelectorAll(".explore-item").forEach((btn, index) => {
-        btn.classList.remove("found");
-        btn.disabled = false;
-        btn.textContent = `Benda ${index + 1}`; // sesuaikan teks tombol aslimu jika perlu
-    });
-
-    const exploreCounter = document.getElementById("explore-counter");
-    if (exploreCounter) exploreCounter.textContent = "Benda ditemukan: 0/3";
-
-    const exploreFeedback = document.getElementById("explore-feedback");
-    if (exploreFeedback) exploreFeedback.textContent = "";
-
-    // Reset pearl lagoon
-    pearlFound = false;
-    document.querySelectorAll(".pearl-option").forEach((btn, index) => {
-        btn.classList.remove("found");
-        btn.disabled = false;
-        btn.textContent = `Mutiara ${index + 1}`; // sesuaikan teks tombol aslimu
-    });
-
-    const pearlResult = document.getElementById("pearl-result");
-    if (pearlResult) pearlResult.textContent = "";
-
-    // Reset lantern
-    lanternActivated = false;
-    const lantern = document.getElementById("voyage-lantern");
-    if (lantern) {
-        lantern.textContent = "🏮";
-        lantern.style.filter = "none";
-    }
-
-    const lanternButton = document.getElementById("lantern-button");
-    if (lanternButton) lanternButton.classList.remove("hidden");
-
-    const lanternFeedback = document.getElementById("lantern-feedback");
-    if (lanternFeedback) lanternFeedback.textContent = "";
-
-    // Reset star puzzle
-    starSolved = false;
-    document.querySelectorAll(".star-options button").forEach(btn => {
-        btn.disabled = false;
-    });
-
-    const starFeedback = document.getElementById("star-feedback");
-    if (starFeedback) starFeedback.textContent = "";
-
-    // Reset bottle
-    bottleFound = false;
-    document.querySelectorAll(".bottle-options button").forEach((btn, index) => {
-        btn.disabled = false;
-        btn.textContent = `Botol ${index + 1}`;
-    });
-
-    const bottleFeedback = document.getElementById("bottle-feedback");
-    if (bottleFeedback) bottleFeedback.textContent = "";
-
-    // Reset secret key
-    secretKeyFound = false;
-    document.querySelectorAll(".hidden-key-area button").forEach((btn, index) => {
-        btn.disabled = false;
-        btn.textContent = `Area ${index + 1}`;
-    });
-
-    const keyFeedback = document.getElementById("key-feedback");
-    if (keyFeedback) keyFeedback.textContent = "";
-
-    // Reset final treasure & HBD surprise
-    collectedGems = [];
-    treasureOpened = false;
-
-    const gemCounter = document.getElementById("gem-counter");
-    if (gemCounter) {
-        gemCounter.textContent = "Permata: 0/3";
-        gemCounter.classList.remove("hidden");
-    }
-
-    const gemList = document.getElementById("gem-list");
-    if (gemList) {
-        gemList.classList.remove("hidden");
-        gemList.querySelectorAll("button").forEach((btn, index) => {
-            btn.classList.remove("collected");
-            btn.disabled = false;
-            btn.textContent = `Permata ${index + 1}`;
-        });
-    }
-
-    const treasureChest = document.getElementById("treasure-chest");
-    if (treasureChest) {
-        treasureChest.textContent = "🎁";
-        treasureChest.style.cursor = "default";
-        treasureChest.style.animation = "objectFloat 3s ease-in-out infinite";
-    }
-
-    const treasureDesc = document.getElementById("treasure-desc");
-    if (treasureDesc) treasureDesc.classList.remove("hidden");
-
-    const treasureFeedback = document.getElementById("treasure-feedback");
-    if (treasureFeedback) treasureFeedback.textContent = "";
-
-    const hbdWrapper = document.getElementById("hbd-surprise-wrapper");
-    if (hbdWrapper) hbdWrapper.classList.add("hidden");
-
-    // Kembali ke Scene 1
-    sailToScene(1);
-                                                  }
