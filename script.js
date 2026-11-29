@@ -1,41 +1,32 @@
 
 /* =========================================
    THE SECRET VOYAGE OF UCII
-   MAIN VOYAGE CONTROLLER
+   3D CINEMATIC VOYAGE ENGINE
 ========================================= */
 
 let currentScene = 1;
-let pearlAnswer = Math.floor(Math.random() * 3) + 1;
+let pearlAnswer = 0;
 let pearlFound = false;
 
 const totalScenes = 12;
 
 const world = document.getElementById("voyage-world");
-const ship = document.getElementById("voyage-ship");
 const shipStage = document.getElementById("ship-stage");
+const ship = document.getElementById("voyage-ship");
 
 /* =========================================
-   TIME OF DAY
+   TIME OF DAY SYSTEM
 ========================================= */
 
 function getTimeOfDay(sceneNumber) {
-    if (sceneNumber <= 3) {
-        return "time-morning";
-    }
-
-    if (sceneNumber <= 6) {
-        return "time-noon";
-    }
-
-    if (sceneNumber <= 9) {
-        return "time-sunset";
-    }
-
-    return "time-night";
+    if (sceneNumber <= 3) return "morning";
+    if (sceneNumber <= 6) return "noon";
+    if (sceneNumber <= 9) return "sunset";
+    return "night";
 }
 
 function updateTime(sceneNumber) {
-    const timeClass = getTimeOfDay(sceneNumber);
+    if (!world) return;
 
     world.classList.remove(
         "time-morning",
@@ -44,28 +35,31 @@ function updateTime(sceneNumber) {
         "time-night"
     );
 
-    world.classList.add(timeClass);
+    world.classList.add(
+        "time-" + getTimeOfDay(sceneNumber)
+    );
 }
 
 /* =========================================
-   UPDATE PROGRESS
+   PROGRESS SYSTEM
 ========================================= */
 
 function updateProgress(sceneNumber) {
     const counter = document.getElementById("scene-counter");
-    const progress = document.getElementById("progress-fill");
+    const fill = document.getElementById("progress-fill");
 
-    counter.textContent =
-        String(sceneNumber).padStart(2, "0") +
-        " / " +
-        String(totalScenes).padStart(2, "0");
+    if (counter) {
+        counter.textContent = `SCENE ${sceneNumber} / ${totalScenes}`;
+    }
 
-    progress.style.width =
-        (sceneNumber / totalScenes * 100) + "%";
+    if (fill) {
+        fill.style.width =
+            (sceneNumber / totalScenes * 100) + "%";
+    }
 }
 
 /* =========================================
-   SHIP MOVEMENT
+   CINEMATIC SHIP JOURNEY
 ========================================= */
 
 function sailToNextScene(callback) {
@@ -74,36 +68,58 @@ function sailToNextScene(callback) {
         return;
     }
 
+    shipStage.classList.remove(
+        "ship-entering",
+        "ship-sailing"
+    );
+
+    shipStage.style.animation = "none";
+    shipStage.style.transform = "translateX(0)";
+
+    void shipStage.offsetWidth;
+
+    shipStage.style.animation = "";
+
     shipStage.classList.add("ship-sailing");
 
     setTimeout(() => {
         callback();
 
         shipStage.classList.remove("ship-sailing");
+
+        shipStage.style.transform = "translateX(-110vw)";
+
+        void shipStage.offsetWidth;
+
+        shipStage.style.transform = "";
+
+        shipStage.classList.add("ship-entering");
+
+        setTimeout(() => {
+            shipStage.classList.remove("ship-entering");
+        }, 1200);
+
     }, 1100);
 }
 
 /* =========================================
-   SCENE NAVIGATION
+   SCENE TRANSITION
 ========================================= */
 
 function showScene(sceneNumber) {
-    if (sceneNumber < 1 || sceneNumber > totalScenes) {
-        return;
-    }
-
-    currentScene = sceneNumber;
-
     document.querySelectorAll(".scene").forEach(scene => {
         scene.classList.remove("active");
     });
 
-    const nextSceneElement =
-        document.getElementById("scene-" + sceneNumber);
+    const targetScene = document.getElementById(
+        "scene-" + sceneNumber
+    );
 
-    if (nextSceneElement) {
-        nextSceneElement.classList.add("active");
+    if (targetScene) {
+        targetScene.classList.add("active");
     }
+
+    currentScene = sceneNumber;
 
     updateTime(sceneNumber);
     updateProgress(sceneNumber);
@@ -114,51 +130,67 @@ function showScene(sceneNumber) {
     });
 }
 
+/* =========================================
+   START VOYAGE
+========================================= */
+
 function startVoyage() {
     sailToNextScene(() => {
         showScene(2);
     });
 }
 
+/* =========================================
+   NEXT SCENE
+========================================= */
+
 function nextScene(sceneNumber) {
+    if (sceneNumber < 1 || sceneNumber > totalScenes) {
+        return;
+    }
+
     sailToNextScene(() => {
         showScene(sceneNumber);
     });
 }
 
 /* =========================================
-   SECRET PASSWORD
+   PASSWORD SYSTEM
 ========================================= */
 
 function checkPassword() {
-    const passwordInput =
-        document.getElementById("passwordInput");
+    const input = document.getElementById("passwordInput");
+    const error = document.getElementById("passwordError");
 
-    const passwordError =
-        document.getElementById("passwordError");
+    if (!input) return;
 
-    const password =
-        passwordInput.value.trim().toLowerCase();
-
-    if (password === "ucii") {
-        passwordError.textContent = "";
+    if (input.value.trim().toLowerCase() === "ucii") {
+        if (error) {
+            error.textContent = "";
+        }
 
         sailToNextScene(() => {
             showScene(3);
         });
 
     } else {
-        passwordError.textContent =
-            "That is not the right password. Try again!";
+        if (error) {
+            error.textContent =
+                "Hmm... sepertinya password-nya belum tepat. Coba lagi!";
+        }
 
-        passwordInput.value = "";
-        passwordInput.focus();
+        input.classList.add("shake");
+
+        setTimeout(() => {
+            input.classList.remove("shake");
+        }, 500);
     }
 }
 
+/* ENTER TO SUBMIT PASSWORD */
+
 document.addEventListener("DOMContentLoaded", () => {
-    const passwordInput =
-        document.getElementById("passwordInput");
+    const passwordInput = document.getElementById("passwordInput");
 
     if (passwordInput) {
         passwordInput.addEventListener("keydown", event => {
@@ -167,83 +199,108 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
-
-    showScene(1);
 });
 
 /* =========================================
-   PEARL LAGOON GAME
+   PEARL MINI GAME
 ========================================= */
 
-function findPearl(choice) {
-    if (pearlFound) {
-        return;
-    }
+function findPearl(number) {
+    if (pearlFound) return;
 
-    const shells = document.querySelectorAll(".shell");
-    const message = document.getElementById("pearlMessage");
+    pearlAnswer++;
 
-    if (choice === pearlAnswer) {
+    if (number === 2) {
         pearlFound = true;
 
-        message.textContent =
-            "You found the hidden pearl! ✨";
+        const result = document.getElementById("pearl-result");
 
-        shells[choice - 1].textContent = "✦";
+        if (result) {
+            result.textContent =
+                "✨ You found the magical pearl! ✨";
+        }
 
-        shells.forEach(shell => {
-            shell.disabled = true;
+        const buttons = document.querySelectorAll(".pearl-option");
+
+        buttons.forEach(button => {
+            button.disabled = true;
         });
 
     } else {
-        message.textContent =
-            "Not this shell! Try another one.";
+        const result = document.getElementById("pearl-result");
 
-        shells[choice - 1].textContent = "×";
-        shells[choice - 1].disabled = true;
+        if (result) {
+            result.textContent =
+                "Belum ketemu! Coba cari di tempat lain.";
+        }
     }
 }
 
 function resetPearlGame() {
-    pearlAnswer = Math.floor(Math.random() * 3) + 1;
+    pearlAnswer = 0;
     pearlFound = false;
 
-    const shells = document.querySelectorAll(".shell");
-    const message = document.getElementById("pearlMessage");
+    const result = document.getElementById("pearl-result");
 
-    shells.forEach(shell => {
-        shell.textContent = "♡";
-        shell.disabled = false;
+    if (result) {
+        result.textContent = "";
+    }
+
+    document.querySelectorAll(".pearl-option").forEach(button => {
+        button.disabled = false;
     });
-
-    message.textContent =
-        "Choose one mysterious shell!";
 }
 
 /* =========================================
-   MESSAGE IN A BOTTLE
+   SECRET LETTER
 ========================================= */
 
 function openLetter() {
-    const letter =
-        document.getElementById("secretLetter");
+    const letter = document.getElementById("birthday-letter");
 
-    letter.classList.toggle("show");
+    if (letter) {
+        letter.classList.toggle("show");
+    }
 }
 
 /* =========================================
-   RESTART VOYAGE
+   REPLAY VOYAGE
 ========================================= */
 
 function restartVoyage() {
+    pearlAnswer = 0;
+    pearlFound = false;
+
     resetPearlGame();
-
-    document.getElementById("passwordInput").value = "";
-    document.getElementById("passwordError").textContent = "";
-
-    document.getElementById("secretLetter").classList.remove("show");
 
     sailToNextScene(() => {
         showScene(1);
     });
 }
+
+/* =========================================
+   CINEMATIC CAMERA EFFECT
+========================================= */
+
+let cameraPosition = 0;
+
+window.addEventListener("scroll", () => {
+    if (!shipStage || window.innerWidth < 600) return;
+
+    cameraPosition = window.scrollY * 0.04;
+
+    shipStage.style.marginTop =
+        cameraPosition + "px";
+});
+
+/* =========================================
+   INITIALIZE WORLD
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+    showScene(1);
+
+    if (ship) {
+        ship.style.transformOrigin = "center center";
+    }
+});
