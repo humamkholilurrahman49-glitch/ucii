@@ -2,595 +2,581 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#06152e">
-  <title>THE SECRET VOYAGE OF UCII</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff1493">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>THE SECRET VOYAGE OF UCII</title>
 
-  <link rel="stylesheet" href="style.css">
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- BACKGROUND -->
-  <div class="ocean-background"></div>
-  <div class="stars-background"></div>
+    <!-- BACKGROUND VOYAGE -->
+    <div id="voyage-world" class="time-morning">
 
-  <main id="voyage">
+        <!-- SKY -->
+        <div class="sky">
+            <div class="sun"></div>
+            <div class="moon"></div>
 
-    <!-- SCENE 01: LOADING HARBOR -->
-    <section id="scene-1" class="scene hero active">
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+            <div class="cloud cloud-three"></div>
 
-      <div class="hero-content">
-        <p class="eyebrow">A SPECIAL JOURNEY PRESENTS</p>
-
-        <h1>
-          THE SECRET<br>
-          <span>VOYAGE</span><br>
-          OF UCII
-        </h1>
-
-        <p class="subtitle">
-          A JOURNEY MADE JUST FOR YOU
-        </p>
-
-        <div class="ship-container">
-          <img
-            class="ship"
-            src="assets/images/0afbf867-79dd-4cbe-b620-b4103ed8edb8.png"
-            alt="Fantasy Sailor Ship"
-          >
+            <div class="stars"></div>
         </div>
 
-        <p class="hero-description">
-          Beyond the ocean lies a story<br>
-          written especially for you.
-        </p>
-
-        <button class="gold-button" onclick="startVoyage()">
-          BEGIN THE VOYAGE
-        </button>
-
-        <p class="scroll-hint">AN ADVENTURE AWAITS</p>
-      </div>
-
-    </section>
-
-
-    <!-- SCENE 02: SECRET GATE -->
-    <section id="scene-2" class="scene secret-gate">
-
-      <div class="scene-content">
-        <p class="eyebrow">CHAPTER I · THE ENTRANCE</p>
-
-        <h2>THE SECRET GATE</h2>
-
-        <div class="ornament">✦ ───── ✦</div>
-
-        <p>
-          Every extraordinary journey begins
-          with a little secret.
-        </p>
-
-        <p>
-          Before entering this voyage,
-          you must discover the secret key.
-        </p>
-
-        <div class="password-box">
-          <label for="passwordInput">ENTER THE SECRET PASSWORD</label>
-
-          <input
-            type="password"
-            id="passwordInput"
-            placeholder="Your secret key..."
-            autocomplete="off"
-          >
-
-          <p id="passwordError" class="error-message">
-            The key is incorrect. Try again, traveler.
-          </p>
-
-          <button class="gold-button" onclick="checkPassword()">
-            UNLOCK THE GATE
-          </button>
-        </div>
-      </div>
-
-    </section>
-
-
-    <!-- SCENE 03: BOARDING HARBOR -->
-    <section id="scene-3" class="scene boarding-harbor">
-
-      <div class="scene-content">
-        <p class="eyebrow">CHAPTER II · DEPARTURE</p>
-
-        <h2>YOUR BOARDING PASS</h2>
-
-        <p>
-          A special ticket for a very special traveler.
-        </p>
-
-        <div class="boarding-ticket">
-
-          <div class="ticket-header">
-            <span>ROYAL VOYAGE</span>
-            <span>NO. 001</span>
-          </div>
-
-          <div class="ticket-divider"></div>
-
-          <h3>THE SECRET VOYAGE</h3>
-
-          <div class="ticket-details">
-            <div>
-              <small>PASSENGER</small>
-              <strong>UCII</strong>
-            </div>
-
-            <div>
-              <small>DESTINATION</small>
-              <strong>HAPPINESS ISLAND</strong>
-            </div>
-
-            <div>
-              <small>VESSEL</small>
-              <strong>FANTASY SAILOR</strong>
-            </div>
-
-            <div>
-              <small>CLASS</small>
-              <strong>ROYAL GUEST</strong>
-            </div>
-          </div>
-
-          <div class="ticket-divider"></div>
-
-          <p class="ticket-note">
-            ONE JOURNEY. COUNTLESS MEMORIES.
-          </p>
-
+        <!-- OCEAN -->
+        <div class="ocean">
+            <div class="wave wave-back"></div>
+            <div class="wave wave-middle"></div>
+            <div class="wave wave-front"></div>
         </div>
 
-        <button class="gold-button" onclick="nextScene(4)">
-          BOARD THE SHIP
-        </button>
-      </div>
+        <!-- SHIP THAT STAYS THROUGHOUT THE VOYAGE -->
+        <div id="ship-stage" class="ship-stage">
+            <img
+                id="voyage-ship"
+                class="voyage-ship"
+                src="assets/images/0afbf867-79dd-4cbe-b620-b4103ed8edb8.png"
+                alt="Fantasy Sailor, kapal perjalanan Ucii"
+            >
+        </div>
 
-    </section>
-
-
-    <!-- SCENE 04: OPEN OCEAN -->
-    <section id="scene-4" class="scene open-ocean">
-
-      <div class="scene-content">
-        <p class="eyebrow">CHAPTER III · THE OPEN SEA</p>
-
-        <h2>WELCOME ABOARD</h2>
-
-        <div class="ornament">✦ ───── ✦</div>
-
-        <p class="story-text">
-          Welcome aboard, Ucii.
-        </p>
-
-        <p>
-          Tonight, the ocean is our road,
-          the stars are our guide,
-          and this journey belongs entirely to you.
-        </p>
-
-        <p>
-          Leave everything behind for a moment.
-          There's a beautiful story waiting ahead.
-        </p>
-
-        <button class="gold-button" onclick="nextScene(5)">
-          SAIL TO THE UNKNOWN
-        </button>
-      </div>
-
-    </section>
+    </div>
 
 
-    <!-- SCENE 05: MEMORY ISLAND -->
-    <section id="scene-5" class="scene memory-island">
+    <!-- MAIN WEBSITE -->
+    <main id="voyage-container">
 
-      <div class="scene-content">
-        <p class="eyebrow">CHAPTER IV · THE ISLAND OF MEMORIES</p>
+        <!-- SCENE 1: LOADING HARBOR -->
+        <section id="scene-1" class="scene active">
 
-        <h2>MEMORY ISLAND</h2>
+            <div class="scene-content intro-content">
 
-        <div class="ornament">✦ ───── ✦</div>
+                <p class="eyebrow">A MAGICAL BIRTHDAY ADVENTURE</p>
 
-        <p>
-          Every picture holds a story.
-          Every memory has its own magic.
-        </p>
+                <h1 class="main-title">
+                    THE SECRET
+                    <span>VOYAGE</span>
+                    OF UCII
+                </h1>
 
-        <div class="memory-gallery">
+                <p class="subtitle">
+                    A journey across the sea, made for someone special.
+                </p>
 
-          <div class="polaroid">
-            <div class="photo-placeholder">
-              <span>YOUR PHOTO 01</span>
+                <div class="intro-decoration">✦ ✧ ✦</div>
+
+                <button class="gold-button" onclick="startVoyage()">
+                    BEGIN THE VOYAGE
+                    <span>→</span>
+                </button>
+
+                <p class="small-note">
+                    Your adventure is waiting...
+                </p>
+
             </div>
-            <p>A beautiful memory</p>
-          </div>
 
-          <div class="polaroid">
-            <div class="photo-placeholder">
-              <span>YOUR PHOTO 02</span>
+        </section>
+
+
+        <!-- SCENE 2: SECRET GATE -->
+        <section id="scene-2" class="scene">
+
+            <div class="scene-content">
+
+                <p class="eyebrow">A SECRET HARBOR</p>
+
+                <h2 class="scene-title">
+                    The Secret Gate
+                </h2>
+
+                <p class="description">
+                    Before entering this mysterious voyage,
+                    prove that this journey truly belongs to you.
+                </p>
+
+                <div class="secret-box">
+
+                    <div class="lock-icon">♔</div>
+
+                    <label for="passwordInput">
+                        ENTER THE SECRET PASSWORD
+                    </label>
+
+                    <input
+                        type="password"
+                        id="passwordInput"
+                        placeholder="Your secret password..."
+                        autocomplete="off"
+                    >
+
+                    <p id="passwordError" class="error-message"></p>
+
+                    <button class="gold-button" onclick="checkPassword()">
+                        UNLOCK THE GATE
+                    </button>
+
+                </div>
+
             </div>
-            <p>A moment to remember</p>
-          </div>
 
-          <div class="polaroid">
-            <div class="photo-placeholder">
-              <span>YOUR PHOTO 03</span>
+        </section>
+
+
+        <!-- SCENE 3: BOARDING HARBOR -->
+        <section id="scene-3" class="scene">
+
+            <div class="scene-content">
+
+                <p class="eyebrow">WELCOME ABOARD</p>
+
+                <h2 class="scene-title">
+                    Boarding Harbor
+                </h2>
+
+                <p class="description">
+                    Your ticket to a very special journey
+                    is finally ready.
+                </p>
+
+                <div class="boarding-ticket">
+
+                    <div class="ticket-header">
+                        <span>FANTASY SAILOR</span>
+                        <span>NO. 001</span>
+                    </div>
+
+                    <div class="ticket-symbol">⚓</div>
+
+                    <h3>VOYAGE TICKET</h3>
+
+                    <div class="ticket-line"></div>
+
+                    <div class="ticket-details">
+                        <div>
+                            <small>PASSENGER</small>
+                            <strong>UCII</strong>
+                        </div>
+
+                        <div>
+                            <small>DESTINATION</small>
+                            <strong>SECRET ISLAND</strong>
+                        </div>
+
+                        <div>
+                            <small>VOYAGE</small>
+                            <strong>ONE SPECIAL DAY</strong>
+                        </div>
+                    </div>
+
+                    <p class="ticket-footer">
+                        ONE SHIP. ONE JOURNEY. ONE SPECIAL DESTINATION.
+                    </p>
+
+                </div>
+
+                <button class="gold-button" onclick="nextScene(4)">
+                    BOARD THE SHIP →
+                </button>
+
             </div>
-            <p>One of a kind</p>
-          </div>
 
-          <div class="polaroid">
-            <div class="photo-placeholder">
-              <span>YOUR PHOTO 04</span>
+        </section>
+
+
+        <!-- SCENE 4: OPEN OCEAN -->
+        <section id="scene-4" class="scene">
+
+            <div class="scene-content">
+
+                <p class="eyebrow">THE JOURNEY BEGINS</p>
+
+                <h2 class="scene-title">
+                    Open Ocean
+                </h2>
+
+                <p class="description">
+                    The harbor slowly disappears behind us.
+                    The ocean is wide, the wind is gentle,
+                    and a beautiful adventure has just begun.
+                </p>
+
+                <div class="destination-symbol">🌊</div>
+
+                <button class="gold-button" onclick="nextScene(5)">
+                    SAIL TO THE NEXT DESTINATION →
+                </button>
+
             </div>
-            <p>Forever in memory</p>
-          </div>
 
-        </div>
+        </section>
 
-        <p class="small-note">
-          SOME MOMENTS DESERVE TO LAST FOREVER.
-        </p>
 
-        <button class="gold-button" onclick="nextScene(6)">
-          DISCOVER THE NEXT ISLAND
-        </button>
-      </div>
+        <!-- SCENE 5: MEMORY ISLAND -->
+        <section id="scene-5" class="scene">
 
-    </section>
+            <div class="scene-content">
 
+                <p class="eyebrow">A PLACE FULL OF STORIES</p>
 
-    <!-- SCENE 06: PEARL LAGOON -->
-    <section id="scene-6" class="scene pearl-lagoon">
+                <h2 class="scene-title">
+                    Memory Island
+                </h2>
 
-      <div class="scene-content">
-        <p class="eyebrow">CHAPTER V · THE HIDDEN TREASURE</p>
+                <p class="description">
+                    Every journey has memories worth keeping.
+                    Here are some little moments that deserve
+                    their own place in this voyage.
+                </p>
 
-        <h2>PEARL LAGOON</h2>
+                <div class="memory-gallery">
 
-        <div class="ornament">✦ ───── ✦</div>
+                    <div class="memory-card">
+                        <div class="photo-placeholder">✧</div>
+                        <p>Memory One</p>
+                    </div>
 
-        <p>
-          A precious pearl is hidden somewhere
-          in this mysterious lagoon.
-        </p>
+                    <div class="memory-card">
+                        <div class="photo-placeholder">♡</div>
+                        <p>Memory Two</p>
+                    </div>
 
-        <p>
-          Can you find the treasure?
-        </p>
+                    <div class="memory-card">
+                        <div class="photo-placeholder">✦</div>
+                        <p>Memory Three</p>
+                    </div>
 
-        <div class="pearl-game">
+                </div>
 
-          <p class="game-instruction">
-            CHOOSE ONE MYSTERIOUS SHELL
-          </p>
+                <p class="small-note">
+                    Photo memories will be added here.
+                </p>
 
-          <div class="shell-container">
-            <button class="shell" onclick="findPearl(1)">🐚</button>
-            <button class="shell" onclick="findPearl(2)">🐚</button>
-            <button class="shell" onclick="findPearl(3)">🐚</button>
-          </div>
+                <button class="gold-button" onclick="nextScene(6)">
+                    CONTINUE THE VOYAGE →
+                </button>
 
-          <p id="pearlResult">
-            The treasure is waiting to be discovered...
-          </p>
-
-          <button class="text-button" onclick="resetPearlGame()">
-            TRY AGAIN
-          </button>
-
-        </div>
-
-        <button class="gold-button" onclick="nextScene(7)">
-          CONTINUE THE VOYAGE
-        </button>
-      </div>
-
-    </section>
-
-
-    <!-- SCENE 07: SUNSET PASSAGE -->
-    <section id="scene-7" class="scene sunset-passage">
-
-      <div class="scene-content">
-        <p class="eyebrow">CHAPTER VI · THE GOLDEN HOUR</p>
-
-        <h2>SUNSET PASSAGE</h2>
-
-        <div class="ornament">✦ ───── ✦</div>
-
-        <p class="story-text">
-          As the sun slowly disappears,
-          the ocean turns into a sea of gold.
-        </p>
-
-        <p>
-          Some journeys become more beautiful
-          as the day comes to an end.
-        </p>
-
-        <p>
-          And this is only the beginning
-          of something magical.
-        </p>
-
-        <button class="gold-button" onclick="nextScene(8)">
-          FOLLOW THE STARS
-        </button>
-      </div>
-
-    </section>
-
-
-    <!-- SCENE 08: STARRY SEA -->
-    <section id="scene-8" class="scene starry-sea">
-
-      <div class="scene-content">
-        <p class="eyebrow">CHAPTER VII · THE NIGHT SKY</p>
-
-        <h2>STARRY SEA</h2>
-
-        <div class="ornament">✦ ───── ✦</div>
-
-        <p>
-          Look above, Ucii.
-          Every star carries a little wish.
-        </p>
-
-        <div class="star-display">
-          <span>✦</span>
-          <span>✧</span>
-          <span>✦</span>
-          <span>✧</span>
-          <span>✦</span>
-        </div>
-
-        <div class="wish-card">
-          <h3>A WISH FOR YOU</h3>
-
-          <p>
-            May your days be filled with happiness,
-            your dreams find their way,
-            and your heart always find reasons to smile.
-          </p>
-        </div>
-
-        <button class="gold-button" onclick="nextScene(9)">
-          FOLLOW THE LIGHT
-        </button>
-      </div>
-
-    </section>
-
-
-    <!-- SCENE 09: MESSAGE BAY -->
-    <section id="scene-9" class="scene message-bay">
-
-      <div class="scene-content">
-        <p class="eyebrow">CHAPTER VIII · A MESSAGE FROM THE SEA</p>
-
-        <h2>MESSAGE BAY</h2>
-
-        <div class="ornament">✦ ───── ✦</div>
-
-        <p>
-          A little message has traveled across
-          the endless ocean just for you.
-        </p>
-
-        <div class="bottle-message">
-          <div class="bottle-icon">🍾</div>
-
-          <h3>A MESSAGE IN A BOTTLE</h3>
-
-          <p>
-            Some words are too special
-            to be left unsaid.
-          </p>
-
-          <button class="gold-button" onclick="openLetter()">
-            OPEN THE MESSAGE
-          </button>
-
-          <div id="letterContent" class="letter-content">
-            <p>
-              Dear Ucii,
-            </p>
-
-            <p>
-              In this enormous world,
-              may you always find beautiful things
-              worth remembering.
-            </p>
-
-            <p>
-              Keep shining, keep dreaming,
-              and never forget how special you are.
-            </p>
-
-            <p>
-              With warm wishes,<br>
-              Your secret voyage companion.
-            </p>
-          </div>
-        </div>
-
-        <button class="gold-button" onclick="nextScene(10)">
-          SAIL TO THE FINAL ISLAND
-        </button>
-      </div>
-
-    </section>
-
-
-    <!-- SCENE 10: UCII'S SECRET ISLAND -->
-    <section id="scene-10" class="scene secret-island">
-
-      <div class="scene-content">
-        <p class="eyebrow">CHAPTER IX · THE FINAL DESTINATION</p>
-
-        <h2>UCII'S SECRET ISLAND</h2>
-
-        <div class="ornament">✦ ───── ✦</div>
-
-        <div class="birthday-crown">👑</div>
-
-        <p class="birthday-intro">
-          THE MOMENT WE HAVE BEEN WAITING FOR
-        </p>
-
-        <h1 class="birthday-title">
-          HAPPY<br>
-          BIRTHDAY<br>
-          UCII!
-        </h1>
-
-        <p>
-          Today is a celebration of you,
-          your story, and all the wonderful
-          chapters still waiting ahead.
-        </p>
-
-        <p class="birthday-wish">
-          May this new chapter bring you
-          endless happiness, unforgettable memories,
-          and beautiful surprises.
-        </p>
-
-        <div class="celebration-stars">
-          ✦ ✧ ✨ ✧ ✦
-        </div>
-
-        <button class="gold-button" onclick="nextScene(11)">
-          DISCOVER YOUR FINAL TREASURE
-        </button>
-      </div>
-
-    </section>
-
-
-    <!-- SCENE 11: FINAL TREASURE -->
-    <section id="scene-11" class="scene final-treasure">
-
-      <div class="scene-content">
-        <p class="eyebrow">CHAPTER X · THE TREASURE CHEST</p>
-
-        <h2>FINAL TREASURE</h2>
-
-        <div class="ornament">✦ ───── ✦</div>
-
-        <p>
-          Every great voyage leaves behind
-          something worth keeping.
-        </p>
-
-        <div class="treasure-chest">
-          <div class="treasure-icon">🎁</div>
-
-          <h3>A COLLECTION OF MEMORIES</h3>
-
-          <p>
-            A little collection of moments,
-            smiles, and stories that make
-            this journey unforgettable.
-          </p>
-        </div>
-
-        <div class="memory-gallery final-gallery">
-
-          <div class="polaroid">
-            <div class="photo-placeholder">
-              <span>TREASURE 01</span>
             </div>
-            <p>Precious moment</p>
-          </div>
 
-          <div class="polaroid">
-            <div class="photo-placeholder">
-              <span>TREASURE 02</span>
+        </section>
+
+
+        <!-- SCENE 6: PEARL LAGOON -->
+        <section id="scene-6" class="scene">
+
+            <div class="scene-content">
+
+                <p class="eyebrow">A LITTLE TREASURE HUNT</p>
+
+                <h2 class="scene-title">
+                    Pearl Lagoon
+                </h2>
+
+                <p class="description">
+                    A hidden treasure is waiting beneath
+                    the sparkling water. Can you find the pearl?
+                </p>
+
+                <div class="pearl-game">
+
+                    <p id="pearlMessage">
+                        Choose one mysterious shell!
+                    </p>
+
+                    <div class="shell-container">
+
+                        <button class="shell" onclick="findPearl(1)">
+                            ♡
+                        </button>
+
+                        <button class="shell" onclick="findPearl(2)">
+                            ♡
+                        </button>
+
+                        <button class="shell" onclick="findPearl(3)">
+                            ♡
+                        </button>
+
+                    </div>
+
+                    <button
+                        class="text-button"
+                        onclick="resetPearlGame()"
+                    >
+                        Try Again
+                    </button>
+
+                </div>
+
+                <button class="gold-button" onclick="nextScene(7)">
+                    CONTINUE THE VOYAGE →
+                </button>
+
             </div>
-            <p>Golden memory</p>
-          </div>
 
-          <div class="polaroid">
-            <div class="photo-placeholder">
-              <span>TREASURE 03</span>
+        </section>
+
+
+        <!-- SCENE 7: SUNSET PASSAGE -->
+        <section id="scene-7" class="scene">
+
+            <div class="scene-content">
+
+                <p class="eyebrow">THE SKY TURNS GOLDEN</p>
+
+                <h2 class="scene-title">
+                    Sunset Passage
+                </h2>
+
+                <p class="description">
+                    The sun slowly descends beyond the horizon.
+                    The sky turns pink and gold as our ship
+                    continues its journey.
+                </p>
+
+                <div class="destination-symbol">☀</div>
+
+                <button class="gold-button" onclick="nextScene(8)">
+                    SAIL INTO THE EVENING →
+                </button>
+
             </div>
-            <p>Forever special</p>
-          </div>
 
+        </section>
+
+
+        <!-- SCENE 8: STARRY SEA -->
+        <section id="scene-8" class="scene">
+
+            <div class="scene-content">
+
+                <p class="eyebrow">UNDER A THOUSAND STARS</p>
+
+                <h2 class="scene-title">
+                    Starry Sea
+                </h2>
+
+                <p class="description">
+                    Night has arrived. Countless stars illuminate
+                    the ocean, guiding our ship through the dark.
+                </p>
+
+                <div class="destination-symbol">✦ ✧ ✦</div>
+
+                <button class="gold-button" onclick="nextScene(9)">
+                    FOLLOW THE STARS →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCENE 9: MESSAGE BAY -->
+        <section id="scene-9" class="scene">
+
+            <div class="scene-content">
+
+                <p class="eyebrow">A MESSAGE FROM THE SEA</p>
+
+                <h2 class="scene-title">
+                    Message Bay
+                </h2>
+
+                <p class="description">
+                    Something is floating across the water.
+                    A mysterious message has arrived for you.
+                </p>
+
+                <div class="message-bottle">
+                    <div class="bottle-icon">♧</div>
+                    <p>A message is waiting inside...</p>
+
+                    <button
+                        class="gold-button"
+                        onclick="openLetter()"
+                    >
+                        OPEN THE MESSAGE
+                    </button>
+                </div>
+
+                <div id="secretLetter" class="secret-letter">
+
+                    <p class="letter-heading">
+                        A LITTLE MESSAGE FOR UCII
+                    </p>
+
+                    <p>
+                        Some journeys are special not because
+                        of the destination, but because of
+                        the person they are made for.
+                    </p>
+
+                    <p>
+                        And this little voyage was made
+                        especially for you.
+                    </p>
+
+                    <p class="letter-signature">
+                        With a little magic ♡
+                    </p>
+
+                </div>
+
+                <button class="gold-button" onclick="nextScene(10)">
+                    CONTINUE THE VOYAGE →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCENE 10: UCII'S SECRET ISLAND -->
+        <section id="scene-10" class="scene">
+
+            <div class="scene-content">
+
+                <p class="eyebrow">WE HAVE FINALLY ARRIVED</p>
+
+                <h2 class="scene-title">
+                    Ucii's Secret Island
+                </h2>
+
+                <p class="description">
+                    Beyond the stars and across the endless sea,
+                    we have finally found the island.
+                    A place prepared for one special person.
+                </p>
+
+                <div class="island-surprise">
+                    <div class="island-crown">♛</div>
+
+                    <h3>HAPPY BIRTHDAY</h3>
+
+                    <p>DEAR UCII</p>
+
+                    <div class="island-decoration">✦ ♡ ✦</div>
+                </div>
+
+                <button class="gold-button" onclick="nextScene(11)">
+                    DISCOVER THE TREASURE →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCENE 11: FINAL TREASURE -->
+        <section id="scene-11" class="scene">
+
+            <div class="scene-content">
+
+                <p class="eyebrow">THE FINAL TREASURE</p>
+
+                <h2 class="scene-title">
+                    A Treasure of Memories
+                </h2>
+
+                <p class="description">
+                    The greatest treasure is not made of gold.
+                    It is made of moments, memories,
+                    laughter, and beautiful stories.
+                </p>
+
+                <div class="treasure-box">
+                    <div class="treasure-icon">♛</div>
+
+                    <h3>UCII'S TREASURE</h3>
+
+                    <p>
+                        A collection of little things
+                        that make this journey unforgettable.
+                    </p>
+
+                    <div class="treasure-decoration">
+                        ✧ ✦ ✧
+                    </div>
+                </div>
+
+                <button class="gold-button" onclick="nextScene(12)">
+                    TO THE LAST HORIZON →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCENE 12: LAST HORIZON -->
+        <section id="scene-12" class="scene">
+
+            <div class="scene-content ending-content">
+
+                <p class="eyebrow">THE END OF A BEAUTIFUL VOYAGE</p>
+
+                <h2 class="scene-title">
+                    Last Horizon
+                </h2>
+
+                <p class="description">
+                    Every voyage has an ending,
+                    but the memories will always remain.
+                    Thank you for being part of this journey.
+                </p>
+
+                <div class="ending-symbol">
+                    ✦ ♡ ✦
+                </div>
+
+                <h3 class="ending-title">
+                    HAPPY BIRTHDAY, UCII
+                </h3>
+
+                <p class="ending-quote">
+                    May your next chapter be even more magical
+                    than this little voyage.
+                </p>
+
+                <button class="gold-button" onclick="restartVoyage()">
+                    SAIL AGAIN ↻
+                </button>
+
+                <p class="small-note">
+                    THE SECRET VOYAGE OF UCII
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- VOYAGE PROGRESS -->
+    <div id="voyage-progress" class="voyage-progress">
+        <span id="scene-counter">01 / 12</span>
+        <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
         </div>
-
-        <button class="gold-button" onclick="nextScene(12)">
-          TO THE LAST HORIZON
-        </button>
-      </div>
-
-    </section>
+    </div>
 
 
-    <!-- SCENE 12: LAST HORIZON -->
-    <section id="scene-12" class="scene last-horizon">
-
-      <div class="scene-content">
-        <p class="eyebrow">THE END OF THIS VOYAGE</p>
-
-        <h2>LAST HORIZON</h2>
-
-        <div class="ornament">✦ ───── ✦</div>
-
-        <p class="closing-title">
-          EVERY VOYAGE HAS AN END,
-          BUT BEAUTIFUL MEMORIES
-          NEVER FADE.
-        </p>
-
-        <p>
-          Thank you for being part
-          of this little adventure, Ucii.
-        </p>
-
-        <p>
-          Until we meet again
-          beyond the horizon.
-        </p>
-
-        <div class="closing-symbol">⚓</div>
-
-        <h3>THE SECRET VOYAGE OF UCII</h3>
-
-        <p class="small-note">
-          MADE WITH LOVE & COUNTLESS WISHES
-        </p>
-
-        <button class="gold-button" onclick="restartVoyage()">
-          SAIL AGAIN
-        </button>
-      </div>
-
-    </section>
-
-  </main>
-
-  <!-- JAVASCRIPT AKAN DITAMBAHKAN DI FILE script.js -->
-  <script src="script.js"></script>
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
 
 </body>
 </html>
