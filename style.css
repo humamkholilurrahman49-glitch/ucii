@@ -39,7 +39,6 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   z-index: 1;
 }
 
-/* Fade Overlay */
 #fade-overlay {
   position: fixed;
   inset: 0;
@@ -54,7 +53,6 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   pointer-events: all;
 }
 
-/* Modal Screens */
 .modal-screen {
   position: fixed;
   inset: 0;
@@ -106,7 +104,6 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   line-height: 1.45;
 }
 
-/* Password Gate */
 .gate-form {
   margin-top: 18px;
   display: flex;
@@ -143,7 +140,6 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   color: #55667e;
 }
 
-/* Buttons */
 .btn-primary, .btn-secondary {
   border: none;
   border-radius: 999px;
@@ -186,7 +182,6 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   justify-content: center;
 }
 
-/* Loading Screen */
 #loading-screen {
   background: linear-gradient(180deg, #8ecae6 0%, #ffe5ec 100%);
   color: var(--midnight-navy);
@@ -219,7 +214,6 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   transition: width 0.2s linear;
 }
 
-/* HUD Top */
 #hud-top {
   position: fixed;
   top: 14px;
@@ -258,7 +252,6 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   gap: 8px;
 }
 
-/* Dialogue */
 #dialogue-container {
   position: fixed;
   left: 14px;
@@ -276,6 +269,24 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   border-radius: 22px;
   padding: 14px 18px;
   box-shadow: var(--shadow);
+}
+.dialogue-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.speaker-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 2px solid var(--soft-gold);
+  background: #fff;
+  flex-shrink: 0;
+}
+.dialogue-content {
+  flex: 1;
+  min-width: 0;
 }
 .speaker-row {
   display: flex;
@@ -311,7 +322,6 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   margin-top: 8px;
 }
 
-/* Next Scene Bar */
 #next-scene-bar {
   position: fixed;
   right: 18px;
@@ -319,7 +329,6 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   z-index: 18;
 }
 
-/* Boarding Pass */
 .ticket-card {
   width: 100%;
   max-width: 400px;
@@ -358,7 +367,6 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   color: var(--midnight-navy);
 }
 
-/* Mini-Games */
 .game-card {
   max-width: 480px;
 }
@@ -415,7 +423,6 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   margin-bottom: 8px;
 }
 
-/* Surprise */
 .surprise-card {
   max-width: 460px;
 }
@@ -425,6 +432,20 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   display: inline-block;
   margin: 10px 0;
   animation: bobbing 1.8s ease-in-out infinite;
+}
+.surprise-portraits {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.surprise-portraits img {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 2px solid var(--soft-gold);
+  background: #fff;
 }
 .letter-paper {
   text-align: left;
@@ -445,7 +466,6 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   color: var(--midnight-navy);
 }
 
-/* Voyage Map */
 .map-header {
   display: flex;
   justify-content: space-between;
@@ -494,38 +514,7 @@ h1, h2, .speaker-badge, .btn-primary, .btn-secondary {
   0%, 100% { box-shadow: 0 0 0 0 rgba(255, 79, 163, 0.6); }
   50% { box-shadow: 0 0 0 10px rgba(255, 79, 163, 0); }
 }
-.dialogue-inner {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-.speaker-avatar {
-  width: 58px;
-  height: 58px;
-  border-radius: 16px;
-  object-fit: cover;
-  border: 2px solid var(--soft-gold);
-  background: #fff;
-  flex-shrink: 0;
-}
-.dialogue-content {
-  flex: 1;
-  min-width: 0;
-}
-.surprise-portraits {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-.surprise-portraits img {
-  width: 72px;
-  height: 72px;
-  border-radius: 18px;
-  object-fit: cover;
-  border: 2px solid var(--soft-gold);
-  background: #fff;
-}
+
 @media (max-width: 520px) {
   .hud-title {
     font-size: 0.8rem;
