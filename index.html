@@ -58,13 +58,18 @@
   <!-- Dialog Box (Bawah) -->
   <section id="dialogue-container" class="hidden">
     <div class="dialogue-box">
-      <div class="speaker-row">
-        <span id="speaker-name" class="speaker-badge lilul">Lilul</span>
-        <span id="dialogue-progress" class="dialogue-dots">1/2</span>
-      </div>
-      <p id="dialogue-text" class="dialogue-text"></p>
-      <div class="dialogue-actions">
-        <button id="btn-dialogue-next" class="btn-secondary">Lanjut ▸</button>
+      <div class="dialogue-inner">
+        <img id="speaker-avatar" class="speaker-avatar" src="assets/images/Screenshot_20261226-114631_1.png" alt="Avatar" />
+        <div class="dialogue-content">
+          <div class="speaker-row">
+            <span id="speaker-name" class="speaker-badge lilul">Lilul</span>
+            <span id="dialogue-progress" class="dialogue-dots">1/2</span>
+          </div>
+          <p id="dialogue-text" class="dialogue-text"></p>
+          <div class="dialogue-actions">
+            <button id="btn-dialogue-next" class="btn-secondary">Lanjut ▸</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -148,6 +153,10 @@
       </div>
       <div id="letter-stage" class="hidden">
         <h2>Selamat Ulang Tahun, Ucii! 🎉</h2>
+        <div class="surprise-portraits">
+          <img src="assets/images/Screenshot_20261226-123358_1.png" alt="Ucii" />
+          <img src="assets/images/Screenshot_20261226-114631_1.png" alt="Lilul" />
+        </div>
         <div class="letter-paper">
           <p>Halo Ucii,</p>
           <p>Terima kasih sudah ikut berlayar bersama Lilul melewati lautan pagi, pulau terapung, senja keemasan, dan laut berbintang sampai akhirnya tiba di pulau rahasia ini.</p>
