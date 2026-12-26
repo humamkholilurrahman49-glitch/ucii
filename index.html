@@ -7,16 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body class="time-morning">
-  <!-- Canvas 3D Fullscreen -->
   <canvas id="scene-canvas"></canvas>
-
-  <!-- Overlay Transisi Cinematic -->
   <div id="fade-overlay"></div>
 
-  <!-- Password Gate (Awal Masuk) -->
+  <!-- Password Gate -->
   <div id="password-gate" class="modal-screen active">
     <div class="glass-card center-card">
       <div class="badge-anchor">⚓</div>
@@ -43,7 +40,7 @@
     </div>
   </div>
 
-  <!-- HUD Atas (Muncul saat berlayar) -->
+  <!-- HUD Atas -->
   <header id="hud-top" class="hidden">
     <div class="hud-left">
       <span id="scene-badge" class="pill-badge">Scene 1 / 10</span>
@@ -55,7 +52,7 @@
     </div>
   </header>
 
-  <!-- Dialog Box (Bawah) -->
+  <!-- Dialog Box -->
   <section id="dialogue-container" class="hidden">
     <div class="dialogue-box">
       <div class="dialogue-inner">
@@ -74,7 +71,7 @@
     </div>
   </section>
 
-  <!-- Tombol Next Scene (Muncul setelah aktivitas/dialog selesai) -->
+  <!-- Tombol Next Scene -->
   <div id="next-scene-bar" class="hidden">
     <button id="btn-next-scene" class="btn-primary btn-glow">Next ➔</button>
   </div>
@@ -115,12 +112,11 @@
   <!-- Modal Mini-Game 1: Floating Islands -->
   <div id="minigame-1-modal" class="modal-screen">
     <div class="glass-card center-card game-card">
-      <h2>🏝️ Mini-Game 1: Bintang Laut &amp; Pulau Terapung</h2>
+      <h2>🏝️ Mini-Game 1: Lentera Pulau Terapung</h2>
       <p class="subtitle">Kumpulkan <strong>5 Lentera Emas</strong> yang mengapung di sekitar pulau untuk membuka jalur ke cakrawala!</p>
       <div class="game-status">Skor: <span id="mg1-score">0</span> / 5</div>
       <div id="mg1-area" class="mg1-area"></div>
       <p id="mg1-feedback" class="feedback-text"></p>
-      <button id="btn-mg1-retry" class="btn-secondary hidden">Coba Lagi</button>
     </div>
   </div>
 
@@ -179,13 +175,7 @@
     </div>
   </div>
 
-  <!-- Three.js CDN -->
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-  <!-- Script Modular -->
-  <script src="js/animations.js"></script>
-  <script src="js/dialogue.js"></script>
-  <script src="js/minigames.js"></script>
-  <script src="js/scenes.js"></script>
-  <script src="js/main.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
